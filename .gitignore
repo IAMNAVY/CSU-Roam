@@ -1,0 +1,15 @@
+Agent/
+*.blend
+*.blend[0-9]*
+*.glb
+*.mp4
+*.log
+*.zip
+*.pyc
+__pycache__/
+.env*
+.wrangler/
+node_modules/
+*.pem
+*.key
+.venv/

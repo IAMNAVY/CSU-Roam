@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>素材与许可 · 骑遇潇湘</title>
+<style>body{margin:7vh auto;padding:0 6vw;max-width:40em;background:#f4f8fc;color:#183850;font:16px/1.8 "Microsoft YaHei UI",sans-serif}a{color:#155b8d}h1{font-size:27px}h2{font-size:19px;margin-top:2em}</style>
+<a href="./">← 回到校园</a>
+<h1>骑遇潇湘 · 素材与许可</h1>
+<p>非官方校园漫游。建筑与道路由参考资料重建，部分尺寸、在建区域和交通设施使用推定值。模拟车速与可通行范围仅供体验。实际通行以现场管理为准。</p>
+<h2>地理数据</h2>
+<p>© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>。根据校园实拍与公开资料修订位置和形状。可下载<a href="./scene/map.json" download>轮廓与路网数据</a>和<a href="./scene/ground.bin" download>地面接触数据</a>，衍生地理数据库按 <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> 共享。接触数据采用 gzip 压缩，开头为小端 32 位整数的分块列数、行数、边长，再为单精度原点东坐标、原点北坐标、网格间距。其后为逐行无符号 32 位索引。小于 256 时整块常值，其余减去 256 为后附像素块编号。每格一个字节，255 表示阻挡，其余为 3 厘米的倍数。</p>
+<h2>建模与材质</h2>
+<p>建筑依据<a href="https://zhaosheng.csu.edu.cn/xyfc/xxxq.htm">中南大学潇湘校区照片</a>、<a href="https://www.720pai.net/tour/c4555d0265407a6a">校园全景</a>、公开影像和现场记录手工及程序建模。网页未附原始影像。</p>
+<p><a href="https://polyhaven.com/license">Poly Haven · CC0</a> 提供 clean_asphalt、concrete_pavement_02、grass_ground、brick_pavement_04、concrete_wall_004、bark_willow_02 和 kloofendal_48d_partly_cloudy_puresky。</p>
+<h2>实时渲染</h2>
+<p>Three.js r180，采用 <a href="lib/LICENSE">MIT 许可</a>。</p></html>

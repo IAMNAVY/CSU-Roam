@@ -1,0 +1,38 @@
+# CSU Roam · 骑遇潇湘
+
+用浏览器漫游中南大学潇湘校区。骑电动车穿过教学区，在 B 座图书馆侧下车，沿折返梯上五楼，也可以从二层走过 B、C 连廊。
+
+[进入校园](https://ride.zonenan.pro/) · [GitHub Pages](https://iamnavy.github.io/CSU-Roam/) · [从 B 座东端五楼开始](https://iamnavy.github.io/CSU-Roam/?start=32&mode=stick) · [试走东天桥](https://iamnavy.github.io/CSU-Roam/?start=34)
+
+这是非官方三维校园项目。模型依据公开地图、校园照片、全景和实地观察制作。部分层高、楼梯位置、门厅、施工区域与室内布局按视觉估计，不能用作现实导航。欢迎通过 [Issues](https://github.com/IAMNAVY/CSU-Roam/issues) 报告差异，或提交 PR。
+
+## 在本机运行
+
+安装 Node.js 18 或更新版本。在仓库根目录运行以下命令，然后打开 [本机试玩](http://127.0.0.1:8765/)。
+
+```sh
+node 03_Ride/serve.cjs
+```
+
+无需安装前端依赖。浏览器需支持 WebGL 2 和 DecompressionStream。地图与模型分批加载，独显电脑可以在设置中启用高细节画质。
+
+| 操作 | 键盘或触屏 |
+| --- | --- |
+| 前进、转向、倒车 | WASD、方向键或虚拟摇杆 |
+| 刹车、上下车 | 空格、E 或操作按钮 |
+| 视角、缩放 | V、拖动、滚轮或双指捏合 |
+| 地图、帮助 | M、H |
+| 脱离卡死 | U 或设置里的“脱离卡死” |
+| 回到停车处或安全位置 | R |
+
+## 从哪里改
+
+- `docs/` 是 GitHub Pages 发布目录。网页使用 Three.js，模型、碰撞层和材质均在本地加载。
+- `docs/ride.mjs` 处理步行、骑行、碰撞与脱困。`docs/levels.mjs` 判断所在楼层。
+- `01_Campus/` 包含生成校园的 Blender Python 脚本和米制基础数据，东为 X 正方向，北为 Y 正方向。`passages18.py` 同时生成楼梯几何和 `docs/scene/steps.json`。
+- `03_Ride/source/` 包含场景导出、路网、地面碰撞和光影数据处理脚本。可编辑的 Blender 主场景和静态 GLB 由脚本在本机生成。
+- [贡献指南](CONTRIBUTING.md) 包含建模方法、测试命令和 PR 约定。
+
+## 许可与来源
+
+原创程序代码采用 [GNU GPL v3.0](LICENSE)，标识为 `GPL-3.0-only`。本项目自制的模型和渲染内容按同一许可提供，第三方素材、底图和衍生地理数据库保留各自许可。详细来源见 [素材说明](NOTICES.md)。
