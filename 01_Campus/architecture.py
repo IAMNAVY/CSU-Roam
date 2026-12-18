@@ -78,7 +78,7 @@ def core_build(poly,h,n,style,m):
    wall((x,y),(u,v),h+.06,.36,.092,zinc)
  if h>13:roofStuff(poly,h,style)
 for i,label,polys,levels,style,height in plan['buildings']:
- if i in (7,9,12,1001,1002,1003,1004,1005):continue
+ if i in (500,7,9,12,1001,1002,1003,1004,1005):continue
  if i==281:levels=6;style=5;height=26.4
  if i==280:
   style=5
@@ -129,5 +129,3 @@ def crane(x,y,h,a):
  deck(x,y,h,1,1,4.21,safety)
 for item in [(-490,-47,37,.76),(-463,-199,33,-.58),(144,-445,31,1.6),(837,32,28,-.94)]:crane(*item)
 finish('施工 · 塔式起重机与围挡')
-
-

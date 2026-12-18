@@ -8,9 +8,24 @@
 
 ## 下载 Blender 全校模型
 
-[下载 CSU-Roam.blend](https://github.com/IAMNAVY/CSU-Roam/releases/download/campus-v1.3.0/CSU-Roam.blend) · [版本说明和 SHA-256 校验文件](https://github.com/IAMNAVY/CSU-Roam/releases/tag/campus-v1.3.0)
+[下载 CSU-Roam.blend](https://github.com/IAMNAVY/CSU-Roam/releases/download/campus-v1.4.0/CSU-Roam.blend) · [版本说明和 SHA-256 校验文件](https://github.com/IAMNAVY/CSU-Roam/releases/tag/campus-v1.4.0)
 
-用 Blender 5.3.1 直接打开，40 张贴图已打包在文件中。场景含 104 台相机，可以切换机位查看建筑、修改模型或渲染。骑行和步行交互在网页版中运行。
+用 Blender 5.3.1 直接打开，40 张贴图已打包在文件中。场景含 113 台相机，可以切换机位查看建筑、修改模型或渲染。骑行和步行交互在网页版中运行。
+
+## 从前坪走进内庭
+
+从[生命科学大楼前坪](https://ride.zonenan.pro/?start=50)上台阶，穿过玻璃门，沿门厅走到内庭。可在[内庭](https://ride.zonenan.pro/?start=46)回头看玻璃连廊和院墙。
+
+| 直达地点 | 可以查看的细节 |
+| --- | --- |
+| [体育馆](https://ride.zonenan.pro/?start=47) | 南面大阶梯、平台、分格幕墙和侧面校名墙。体育场环廊下补了出入口、闸机和排水管。 |
+| [图书馆](https://ride.zonenan.pro/?start=31)和[中南讲堂](https://ride.zonenan.pro/?start=48) | 图书馆前阶、石材接缝、门厅设备，讲堂后门的排水沟、百叶和外摆桌椅。 |
+| [一食堂临窗餐区](https://ride.zonenan.pro/?start=51) | 高窗后方有餐台、吊灯、座椅和走道。 |
+| [西区宿舍样板间](https://ride.zonenan.pro/?start=49) | 四张上床下桌、柜子、书架和阳台门。 |
+
+临窗餐区和宿舍样板间可通过地图单独进入，点“返回电动车”或重新选择地点离开。两处室内布置为示意，未连通楼梯。楼栋施工阶段、内庭尺寸和后侧通道均有推定。其他学院楼主要细化了入口、雨棚照明、门框和门槛。
+
+参考了[生命科学大楼走访](https://www.douyin.com/video/7649699911008611569)、[四人间展示](https://www.douyin.com/video/7649687366525363822)、[体育馆亮灯照片](https://www.xiaohongshu.com/explore/6951d747000000001e021f25)和[图书馆馆舍风貌](https://lib.csu.edu.cn/tsgold/gk/gsfm.htm)。
 
 ## 试走教学楼
 

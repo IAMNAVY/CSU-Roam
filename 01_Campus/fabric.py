@@ -17,31 +17,6 @@ for k in [-1,1]:
    v1=(t+1)/9
    def rline(f,u):return (-397+k*(40.81+7.2*f),436+(j-5.5+u)*124.7*(.95+f*.05)/12,6.55+22.45*f)
    for u in (-.46,.46):pipe(rline(v,u),rline(v1,u),.069,zinc,6)
-for j in range(36):deck(-351.585,399.952+2.071*j,.018,.124,.029,16.371,pewter)
-for j in range(15):deck(-351.585,437,.668+j*1.035,.124,75.973,.029,pewter)
-for j in range(26):
- y=401.1+2.86*j
- deck(-351.311,y,.21,.466,.472,.162,rubber)
- deck(-351.311,y,.362,.372,.282,.051,lampmat)
-for u in [-1,1]:
- x=-397+u*35.846
- deck(x,374.041,.01,7.718,17.079,6.515,stone)
- for j in range(6):
-  deck(x,365.479,.537+j,7.659,.073,.029,pewter)
-  deck(x+u*3.89,374.074,.537+j,.067,17.014,.027,pewter)
- for j in range(5):deck(x+1.27*(j-2),365.464,.206,.027,.082,6.192,pewter)
- for j in range(12):deck(x+u*3.89,366.31+1.393*j,.23,.067,.038,6.23,pewter)
- for j in range(19):
-  deck(x,382.816+j*.491,.073,7.722,.511,6.273-.296*j,con)
-  deck(x,382.816+j*.491,6.346-.296*j,7.83,.515,.068,granite)
- for j in [-3.684,3.684]:
-  pipe((x+j,382.51,7.437),(x+j,391.784,1.826),.064,nickel)
- for j in range(16):deck(x+u*3.88,366+j*.986,6.424,.1,.116,1.18,nickel)
- rail((x-3.877,365.649),(x+3.877,365.649),6.496)
-deck(-397,378.827,3.842,62.223,4.207,.051,granite)
-for j in range(18):
- x=-427.5+j*3.58
- for z in [3.934,6.411]:deck(x,377.894,z,.05,4.967,.024,pewter)
 # Secondary hall · arcade columns and glazed clerestory shadow lines.
 for i in range(7):
  x,y=coords2(-491.5,469.4,.352,-16.9+5.63*i,-33.702)
@@ -101,6 +76,20 @@ def academic10(key,name,loop,h,levels,heading,kind):
  if key in (4,5,6,43,44,55,153,259,260,501):
   draw(0,.789,4.511,w+.411,.61,.969,fascia9)
   text3(name,*pt(0,1.147,5.01),min(.751,w/(len(name)+2)),frameBlack9,a,1)
+ # Threshold, glazing beads, door closers and recessed lights.
+ draw(0,1.649,.434,w*.467,.887,.016,frameBlack9)
+ draw(0,2.133,.441,w+.37,.093,.009,rubber)
+ for j in range(4):
+  u=(j-1.5)*(w-.78)/4
+  draw(u,1.176,.448,(w-.91)/4,.056,.169,pewter)
+  draw(u,1.18,2.931,.296,.117,.083,nickel)
+  draw(u,1.136,1.414,(w-.906)/4,.018,.061,cream)
+  draw(u,1.819,4.071,.971,.089,.036,lampmat)
+ for side in (-1,1):
+  draw(side*(w+.61)/2,1.495,.191,.593,.088,.386,frameBlack9)
+  draw(side*(w+.61)/2,1.546,2.91,.199,.118,.666,rubber)
+  draw(side*(w+.61)/2,1.613,2.99,.148,.037,.509,lampmat)
+  draw(side*w*.33,1.894,.432,.051,.693,.011,nickel)
  finish(name+' · 分格门厅、门把及外护构件')
 directions={4:pi/2,5:pi,6:pi,43:pi+.38,44:pi+.38,55:pi+.38,153:pi+.38,259:pi,260:pi,501:pi+.38,52:pi,57:0,106:pi,110:0,111:pi/2,129:0,152:pi,154:0,155:pi,241:0,243:pi,244:0}
 for key,name,poly,lv,style,ht in plan['buildings']:

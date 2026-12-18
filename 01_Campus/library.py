@@ -176,7 +176,10 @@ for j in range(6):
 for z in [3.13,19.14]:deck(359.97,-69.31,z,10.77,17.84,1.12 if z<10 else 2.33,stone)
 for k in range(7):deck(362.96,-69.65,3.18,1.06,17,.13,pewter)
 # Lecture hall mass. South & east door trim is built separately in landmarks.py
-deck(400.65,-174.18,.11,51.69,40.96,13.99,stone)
+# Cut real recesses behind the street glazing and the east door.
+deck(400.65,-174.18,3.984,51.69,40.96,10.116,stone)
+deck(398.63,-172.26,.11,47.65,37.12,3.875,stone)
+deck(400.65,-174.18,.09,51.69,40.96,.213,granite)
 deck(402.6,-151.59,.07,32.79,7.61,11.39,stone)
 lf(385.97,-151.61,.63,7.6,10.92)
 lf(419.14,-151.61,.63,7.6,10.92,1)
@@ -220,4 +223,3 @@ for j in range(23):
   deck(x,y,.12,.062,.064,.87,rubber)
   for k in (-1,1):tube(x,y+k*.26,.2,1.09,.044,pewter)
 finish('北门廊 / 中南讲堂 / 前坪')
-

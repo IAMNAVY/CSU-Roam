@@ -147,17 +147,20 @@ def arena(x,y,w,d,a,h,big):
    mesh([P(xx,v,h),P(yy,v,h),P(yy,mid,q),P(xx,mid,z),P(xx,u,h),P(yy,u,h)],[(0,1,2,3),(3,2,5,4)],rim if i%4 else zinc)
    pipe(P(xx,mid,z),P(yy,mid,q),.15,rim,8)
  if big:
-  span(x,y,a,w*.432,1,0,7.8,76,16.36,chalk)
-  text3('中南大学体育馆',*coords2(x,y,a,w*.432+3.99,7),12.58,2.41,letter,a+pi/2,2)
-  text3('CENTRAL SOUTH UNIVERSITY GYMNASIUM',*coords2(x,y,a,w*.432+3.99,7),10.55,.699,letter,a+pi/2)
-  flight(x,y-71,0,w*.55,23,.55)
-  deck(x,y-59,3.5,w*.65,16,.36,stone)
-  for i in (-1,1):
-   for j in range(24):span(x,y,a,i*(w*.43+j*.52),-28,0,.62,41,5.8-j*.228,con)
+  # The stair is on the east end of the front terrace. Preserve the open
+  # shaded area underneath the long gallery, rather than burying it in steps.
+  deck(-397,375.68,3.477,80.67,9.61,.384,stone)
+  for i in range(11):
+   u=-435.2+7.64*i
+   deck(u,373.16,.137,.68,.76,3.361,stone)
+   deck(u,373.16,3.169,1.21,1.36,.308,con)
+  flight(-371.33,358.52,0,25.74,24,.537)
+  for side in (-1,1):
+   # Vertical circulation faces to the west, clear of the east name wall.
+   for j in range(24):
+    span(x,y,a,-(w*.43+j*.52),side*21,.02,.54,11.84,5.8-j*.228,con)
 arena(-397,436,96,124.7,0,29,True)
 arena(-491.5,469.4,42,69.8,.352,21,False)
-chunk([[( -478,436),(-442,440),(-442,487),(-460,487),(-478,436)]],4.82,5.8,stone)
-for i in range(6):deck(-459,445+i*7,0,.85,.85,5.06,stone)
 finish('体育馆 · 折板、斜幕墙、疏散楼梯')
 group('32 · 室外球场')
 def play(x,y,w,d,tennis):
@@ -178,4 +181,3 @@ for row in range(3):
 for y in (441,578,625):
  for i in range(9):lamp(-779+i*18.5,y,0,12.8)
 finish('篮球、排球与网球区')
-

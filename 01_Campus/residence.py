@@ -36,10 +36,13 @@ for number,x,y,w,levels in dorm9:
       deck(xx,y+sg*6.94,z,pitch,.154,3.4,dark)
       for u in (-.85,0,.85):deck(xx+u,y+sg*7.057,z,.071,.085,3.3,pewter)
       continue
-     deck(xx,y+sg*6.54,z,pitch,.24,3.54,facade9)
-     deck(xx+.2,y+sg*6.719,z+.21,pitch*.718,.116,2.87,pick([blue,milk,dark,slate]))
-     deck(xx+.2,y+sg*6.856,z+.19,.09,.102,2.93,zinc)
-     deck(xx+.2,y+sg*6.833,z+2.38,pitch*.731,.12,.079,pewter)
+     if number==1 and k==1 and sg==-1 and i==bays//2:
+      sample23=xx
+     else:
+      deck(xx,y+sg*6.54,z,pitch,.24,3.54,facade9)
+      deck(xx+.2,y+sg*6.719,z+.21,pitch*.718,.116,2.87,pick([blue,milk,dark,slate]))
+      deck(xx+.2,y+sg*6.856,z+.19,.09,.102,2.93,zinc)
+      deck(xx+.2,y+sg*6.833,z+2.38,pitch*.731,.12,.079,pewter)
      deck(xx-pitch*.5,y+sg*7.56,z,.23,2.04,3.5,plaster9 if i%3!=2 else facade9)
      deck(xx-pitch*.5+.48,y+sg*8.237,z,.741,.421,3.44,facade9)
      for v in range(10):deck(xx-pitch*.5+.48,y+sg*8.483,z+.36+v*.182,.708,.121,.074,pewter)
@@ -220,4 +223,3 @@ for x,y in [(-560,-271),(-547,-275),(-533,-278),(-499,-295)]:
   drop(x+R(-5,5),y+R(-3,3),.161,R(2.48,3.992),R(1.71,3.337),R(.57,1.61),soil,12,6)
 for ob in finish('西南角 · 弧形路外侧的独立工地、进场口与结构施工'):
  ob['定位']='用户确认在弧形路外侧。边界和施工内容为示意。'
-

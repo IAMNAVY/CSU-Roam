@@ -165,4 +165,40 @@ check('B west door leaves',()=>{
  assert(!r.fits(34.36,-95.46,0))
  assert(r.fits(33.9,-95.46,0))
 })
+check('life sciences forecourt, lobby and courtyard',()=>{
+ const a=21.5*Math.PI/180
+ const at=v=>[505-Math.sin(a)*v,-310+Math.cos(a)*v]
+ start(...at(41),.15)
+ for(const v of [25,4,-33.7,0,25,41]){
+  walk(...at(v))
+  assert(Math.abs(r.h-(v===25?1.23:.21))<.31)
+ }
+})
+check('arena south flight and terrace',()=>{
+ start(-371.33,356,.15)
+ walk(-371.33,375)
+ assert(Math.abs(r.h-3.86)<.08)
+ walk(-397,375)
+ walk(-371.33,375)
+ walk(-371.33,356)
+ assert(r.h<.34)
+})
+check('lecture hall rear lane',()=>{
+ start(430.29,-189,.21)
+ walk(430.29,-157)
+ walk(430.29,-189)
+})
+check('model room aisle',()=>{
+ start(-497.0935,30.49,4.063)
+ walk(-497.0935,25.91)
+ assert(!r.fits(-496.27,26.3,0))
+ assert(!r.fits(-497.0935,25.36,0))
+})
+check('refectory window gallery',()=>{
+ start(-15.37,-154.317,14.09)
+ walk(-53.9,-154.317)
+ assert(!r.fits(-52.61,-155.74,0))
+ assert(!r.fits(-53.9,-152.35,0))
+ walk(-15.37,-154.317)
+})
 if(err)process.exitCode=1

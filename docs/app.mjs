@@ -93,8 +93,18 @@ async function start(){
   ['D 座东侧 · 二楼下楼',132,-200,131.2,-180.4,0],
   ['D 座西侧 · 二楼下楼',90,-238,91.2,-180.4,0],
   ['B 座北梯 · 二楼',129,-90,214.1,-110.62,0],
-  ['A 座穿堂 · 双侧楼梯',111,-5,111.84,9.17,Math.PI])
- const highStarts={32:[208.77,-97.65,18.576],33:[33.466,-97.65,18.576],34:[128.64,-117.3,6.043],35:[93.36,-117.3,6.043],38:[94.32,-171,6.023],39:[127.82,-171,6.023],40:[206,-93.69,18.576],41:[131.098,-200.15,6.023],42:[88.878,-237.96,6.023],43:[129.37,-93.77,6.456],44:[111,-1.41,.83]}
+  ['A 座穿堂 · 双侧楼梯',111,-5,111.84,9.17,Math.PI],
+  ['生命科学大楼 · 入口门厅',496,-287,448.503,-290.369,.632],
+  ['生命科学大楼 · 内庭',508,-317,448.503,-290.369,.632],
+  ['体育馆 · 南阶梯',-371,364,-434.978,349.905,1.595],
+  ['中南讲堂 · 后门小路',430,-177,343.076,-170.316,-.6],
+  ['宿舍 · 样板间示意',-497,29,-402,-128.46,1.562],
+  ['生命科学大楼 · 前坪',490,-272,448.503,-290.369,.632],
+  ['一食堂 · 临窗餐区示意',-32,-154,-47,-121.31,1.57])
+ const highStarts={32:[208.77,-97.65,18.576],33:[33.466,-97.65,18.576],34:[128.64,-117.3,6.043],35:[93.36,-117.3,6.043],38:[94.32,-171,6.023],39:[127.82,-171,6.023],40:[206,-93.69,18.576],41:[131.098,-200.15,6.023],42:[88.878,-237.96,6.023],43:[129.37,-93.77,6.456],44:[111,-1.41,.83],
+  45:[495.8375,-286.7396,1.23],46:[507.932,-317.4433,.21],47:[-371.33,356,.15],48:[430.29,-189,.21],
+  49:[-497.0935,30.49,4.063],50:[489.9734,-271.8529,.15],51:[-15.37,-154.317,14.09]}
+ const stopHeading={51:-1.337,40:-Math.PI/2,41:0,42:0,43:0,45:Math.PI-0.3752457891787808,46:-0.3752457891787808,47:0,48:0,50:Math.PI-0.3752457891787808}
  for(let i=hall;i<data.locations.length;i++){
   const stop=data.locations[i],x=stop[3],y=stop[4],a=stop[5]
   let ok=false
@@ -185,7 +195,7 @@ async function start(){
  const openPanorama=panoramas(panorama,resetKeys)
  $('panoramaBtn').onclick=()=>openPanorama(rider.x< -510?'67':rider.x< -100?'68':'72')
  function showStop(i){
-  resetKeys();action=null;rider.place(i);if(i<hall||i===28||i===29)first=false;if(i>=hall&&![28,29].includes(i)){if(rider.dismount()){first=true;if(highStarts[i]){[rider.x,rider.y,rider.h]=highStarts[i];rider.a=i===40?-Math.PI/2:i>=41&&i<=43?0:Math.PI}}}syncMode();yaw=0;pitch=[32,33,41,42].includes(i)?.36:0;planner.close();dirty=true;world.dirty=true;prevHud=-1000
+  resetKeys();action=null;rider.place(i);if(i<hall||i===28||i===29)first=false;if(i>=hall&&![28,29].includes(i)){if(rider.dismount()){first=true;if(highStarts[i]){[rider.x,rider.y,rider.h]=highStarts[i];rider.a=stopHeading[i]??Math.PI}}}syncMode();yaw=0;pitch=[32,33,41,42].includes(i)?.36:0;planner.close();dirty=true;world.dirty=true;prevHud=-1000
   if(i>=hall){$('toast').classList.remove('on');toastAt=0}else if(ready)notice(data.locations[i][0])
  }
  function setFirst(){first=!first;dirty=true;world.dirty=true;yaw=pitch=0;notice(first?'第一人称':'第三人称')}

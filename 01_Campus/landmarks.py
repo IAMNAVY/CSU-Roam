@@ -27,13 +27,14 @@ navy=mat('罗森蓝','124887',.33,0,'144e9c',.38)
 sign=mat('冷白灯箱','dfdeda',.34,0,'effaff',.38)
 letter=mat('暖白发光字','ffefc9',.37,.1,'fff0bc',1.62)
 coffee=mat('咖啡字','a27d46')
+shopPane23=pane('店面 · 透明玻璃','e4f3f6',.18,.082)
 # Five large bays. Sign order is taken from the supplied secondary reference.
 for k,name in enumerate(['',"McDonald’s",'McCafé','CHAGEE','LAWSON 罗森']):
  x=401+(k-2)*8.75
- curtain(x,-195.11,.35,8.55,3.43,0,dark,1.44)
+ curtain(x,-195.11,.35,8.55,3.43,0,shopPane23,1.44)
  curtain(x,-195.28,5.15,8.4,7.87,0,blue,2.1)
  for i in (-2.37,0,2.37):deck(x+i,-195.64,5.31,.23,.55,7.91,rim)
- deck(x,-195.66,3.64,8.6,.43,1.67,navy if k==4 else sign)
+ deck(x,-195.66,3.64,8.6,.43,1.67,navy if k==4 else (under if k in (1,3) else sign))
  if name:
   text3(name,x+(.86 if k in (2,3) else 0),-195.92,4.43,1.11 if k!=4 else 1.3,coffee if k==2 else letter,0,k==4,7)
   if k==2:text3('M',x-2.56,-195.93,4.47,1.54,safety)
@@ -48,7 +49,7 @@ deck(400.9,-198.71,-1.26,53,7,1.47,plaza)
 rail((376,-202.08),(427,-202.08),.23,1.18,1.7)
 for j in range(188):deck(376.3+j*.268,-202.06,.25,.033,.037,1.01,rim)
 # Rear doors and a shaded terrace from the walkaround, including folded edge and tube frames.
-curtain(426.68,-173,.24,15.6,3.7,pi/2,dark)
+curtain(426.68,-173,.24,15.6,3.7,pi/2,shopPane23)
 deck(427.87,-173,3.61,3.35,16.2,.46,rim)
 for k in (-1,1):
  deck(426.92,-173+k*.79,.28,.12,1.49,2.94,blue)
@@ -67,6 +68,11 @@ for j in range(4):
  for an in [0,pi/2,pi,pi*1.5]:
   xx=x+1.13*cos(an);yy=y+1.13*sin(an)
   pipe((xx,yy,.62),(xx,yy,.7),.265,safety)
+  path([(xx+.237*cos(an)-.207*sin(an),yy+.237*sin(an)+.207*cos(an),.64),
+        (xx+.281*cos(an)-.205*sin(an),yy+.281*sin(an)+.205*cos(an),1.026),
+        (xx+.293*cos(an),yy+.293*sin(an),1.081),
+        (xx+.281*cos(an)+.205*sin(an),yy+.281*sin(an)-.205*cos(an),1.026),
+        (xx+.237*cos(an)+.207*sin(an),yy+.237*sin(an)-.207*cos(an),.64)],.024,safety,7)
   for dy in [-.16,.16]:
    for dx in [-.16,.16]:pipe((xx+dx,yy+dy,.21),(xx+dx,yy+dy,.61),.026,safety,6)
 finish('中南讲堂 · 南立面、店铺、后门及外摆')
@@ -89,11 +95,7 @@ for x,y,a in [(-605,753,-.79),(-519,603,-.8)]:
   span(x,y,a,side*6.7,0,.05,1.85,2.45,3.74,stone)
   span(x,y,a,side*6.7,0,3.75,2.06,2.65,.16,zinc)
  span(x,y,a,-9,1,.05,3.85,3.74,2.97,blue);span(x,y,a,-9,1,3.03,4.19,4.2,.28,chalk)
-# Food hall. The west terrace and central atrium are roofed.
-for j in range(5):
- deck(-44,-154.4,4.46*j+1,47.9,2.6,.32,stone)
- curtain(-44,-154.21,4.46*j+1.29,46.82,3.3,pi,blue,1.42)
-for j in range(13):deck(-65+3.6*j,-153.91,.31,.36,1.06,22.64,rim)
+# Upper glazing and structural bays are built by dining.py.
 deck(-45.5,-187.83,23.5,27,22,.44,milk)
 for j in range(11):deck(-58+2.53*j,-187.83,23.93,.13,22,.17,zinc)
 
@@ -102,4 +104,3 @@ for j in range(6):span(505,-310,math.radians(21.5),-15.2+6*j,32.73,.11,.91,1.61,
 for j in range(7):span(505,-310,math.radians(21.5),0,38.9-j*.62,.12,20,.63,.16*(j+1),stone)
 span(505,-310,math.radians(21.5),0,34.82,4.28,24,5.4,.49,rim)
 finish('门柱、校园门房、餐饮入口与医学楼台阶')
-

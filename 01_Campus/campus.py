@@ -122,6 +122,5 @@ run('sports');stamp('Sports')
 run('forest');stamp('Landscape')
 run('study');stamp('ABCD')
 run('library');run('gate');stamp('West & East')
-run('extras');run('fine');run('stadium');run('residence');run('faculties');run('gallery');run('streets');run('fabric');run('passage');run('dining');run('streetdetail');run('passages18');stamp('Ground')
+run('extras');run('fine');run('stadium');run('residence');run('faculties');run('gallery');run('streets');run('fabric');run('passage');run('dining');run('streetdetail');run('passages18');run('refinements');stamp('Ground')
 run('horizon');run('light')
-

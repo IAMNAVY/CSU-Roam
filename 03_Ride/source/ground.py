@@ -123,14 +123,22 @@ for j in range(7):
  y=-111.94+.53*j
  rect(104.88,y-.27,117.12,y+.27,.16*(j+1))
 rect(104.89,-108.401,117.12,-105.29,1.2)
-for j in range(23):
- y=365+j*.55
- rect(-422.77,y-.275,-371.21,y+.275,.16*(j+1))
-rect(-422.69,377.38,-371.23,379.68,3.88)
+for j in range(24):
+ y=358.52+j*.537
+ rect(-383.91,y-.269,-358.75,y+.275,.16*(j+1))
+rect(-437.05,371.15,-357.08,379.68,3.86)
 for j in range(7):
  from math import sin,cos,radians
  v=38.9-j*.62;c=cos(radians(21.5));s=sin(radians(21.5))
  poly([(505+c*u-s*k,-310+s*u+c*k) for u,k in [(-9.67,v-.31),(9.67,v-.31),(9.67,v+.31),(-9.67,v+.31)]],round((.12+.16*(j+1))/.03))
+# The door narrows between the two open leaves. Stay inside the arcade columns.
+def medical_strip(a,b,z,w):
+ poly([(505+c*u-s*k,-310+s*u+c*k) for u,k in [(-w,a),(w,a),(w,b),(-w,b)]],round(z/.03))
+medical_strip(32.28,34.98,1.238,2.15)
+medical_strip(30.22,32.51,1.238,1.445)
+medical_strip(11.22,30.5,1.238,3.17)
+for j in range(7):medical_strip(11.37-(j+1)*.412-.079,11.37-j*.412+.084,1.238-.148*(j+1),3.91)
+medical_strip(-32.85,8.59,.21,3.95)
 # Follow the actual entrance treads including the half landing in each D fan.
 # Keep the edges, rail posts and door jambs solid.
 for start,end,depth,width,rise,count in [(6.82,4.82,.4,11.64,.83,5),(-283.29,-276.89,.64,16.77,1.74,10)]:
@@ -159,8 +167,13 @@ for sg,cx,cy,r,n in [(1,150.96,-194.42,77.66,5),(-1,65.18,-225.96,56.73,4)]:
 for coords in park:draw.polygon(coords,255)
 for x,y,r in trees:draw.ellipse([xy(x-r,y+r),xy(x+r,y-r)],255)
 for x,y in [(273,-372),(294,-365),(338,-354),(356,-348)]:draw.ellipse([xy(x-.23,y+.23),xy(x+.23,y-.23)],255)
-for u in [-6,6,-19,19]:
- draw.line([xy(-397+u,365),xy(-397+u,377.58)],255,width=2)
+for x in (-383.82,-375.52,-367.14,-358.86):
+ draw.line([xy(x,358.51),xy(x,371.04)],255,width=2)
+draw.line([xy(-437.24,371.19),xy(-384.86,371.19)],255,width=2)
+for sg in (-1,1):
+ for j in range(9):
+  x=-397+sg*(4.17+j*4.436)
+  draw.rectangle([xy(x-.215,377.25),xy(x+.215,376.69)],255)
 arr=np.array(mask);arr[~walkable]=255
 del mask,draw,walkable
 blocks=arr.reshape(H//side,side,W//side,side).transpose(0,2,1,3).reshape(-1,side*side)

@@ -8,7 +8,7 @@ def refectory17():
  anod=mat('香槟氧化铝','696359',.31,.64)
  tint=pane('食堂 · 净白橱窗','edf6f8',.135,.081)
  clear=pane('扶梯夹胶','d0e7e4',.18,.092)
- facade=[mat('中空玻璃 · '+c,c,.115,.58) for c in ('304b56','36505a','324d59','2e4652')]
+ vision=pane('食堂 · 隔热幕墙','92b2ba',.254,.092)
  oak=grain(mat('餐厅 · 白橡木','bea07c'),6,.001,.41,(6,6,.16))
  porcelain=mat('米白人造石台面','eae1cf',.26)
  claret=mat('餐椅 · 棕红','923e2c',.38)
@@ -43,7 +43,33 @@ def refectory17():
     tube(x+u,y,24.24,24.39,.8,under)
     for k in range(9):deck(x+u,y+(k-4)*.16,24.4,1.49,.051,.032,nickel)
  # Behind the curtain wall leave a shallow reveal for shadow and operable lights.
- deck(-35,-169.5,9.18,41,37,13.78,under)
+ deck(-37.5,-172.85,9.18,36,30.2,13.78,under)
+ deck(-16.63,-175.31,9.18,5.74,25.79,13.78,under)
+ # Return dining galleries. Furniture and lighting behind the visible bays are illustrative.
+ for k,z in enumerate((9.86,14.09,18.24)):
+  deck(-34.26,-154.32,z-.23,40.95,6.92,.232,porcelain)
+  deck(-16.65,-160.07,z-.23,5.71,4.6,.232,porcelain)
+  deck(-34.26,-154.32,z+3.819,40.95,6.92,.082,rim)
+  for j in range(10):
+   x=-52.61+j*4.039
+   deck(x,-155.74,z,.548,.585,3.825,oak)
+   deck(x,-155.74,z,.59,.625,.155,basalt)
+   deck(x,-154.81,z+3.72,2.651,.085,.104,light17)
+   deck(x,-151.72,z+.942,3.971,.594,.081,oak)
+   for dx in (-1.56,1.56):deck(x+dx,-151.71,z,.107,.411,.942,anod)
+   for i in range(3):
+    u=x+(i-1)*1.184
+    y=-152.4-.08*((i+j*7+k)%3)
+    if (i+4*j+3*k)%7:
+     tube(u,y,z,z+.064,.223,anod)
+     tube(u,y,z,z+.626,.046,anod)
+     tube(u,y,z+.625,z+.696,.232,claret if (j+k)%3 else oak)
+     deck(u,y-.21,z+.673,.394,.054,.293,oak)
+    if i!=1:
+     tube(u,-151.76,z+2.48,z+3.823,.012,anod)
+     tube(u,-151.76,z+2.33,z+2.49,.136,anod)
+     tube(u,-151.76,z+2.289,z+2.333,.122,light17)
+   if j%2==1:bounceB('食堂 · 窗边灯带',x,-153.27,z+3.55,219,4.51,2.139,'ffe3bf')
  deck(-65.5,-172,4.36,20.8,32,18.72,under)
  deck(-65.55,-171.5,.18,20.86,33,4.24,basalt)
  def curtainwall(x,y,w,n,a):
@@ -54,7 +80,7 @@ def refectory17():
    part(w/2,.067,z,w,.096,.042,frameBlack9)
    for i in range(n):
     u=(i+.5)*pw
-    m=facade[(i*7+j*11+i*j)%4] if j not in (3,6) else dark
+    m=vision if j not in (3,6) else dark
     part(u,.016,z+.017,pw-.013,.054,ph-.029,m)
     if j in (1,5) and i%3!=1:
      tip=.313 if (i*3+7*j+n)%11<2 else .066

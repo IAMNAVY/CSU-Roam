@@ -5,6 +5,18 @@ const range=(v,lo,hi)=>v>=lo&&v<=hi
 export function floorAt(base,x,y,z){
  // Two structural piers at the bridge mouths flank the through route.
  if(z>5.52&&z<6.46&&Math.abs(y+157.84)<.42&&Math.abs(Math.abs(x-111)-17.37)<.36)return Infinity
+ // Isolated dining gallery, accessible as a viewing stop from the map.
+ if(range(z,13.66,14.53)&&range(x,-57,-11)&&range(y,-164,-148)){
+  if(!range(x,-54.6,-13.95)||!range(y,-157.62,-152.79))return Infinity
+  for(let j=0;j<10;j++){
+   if(Math.abs(x+52.61-j*4.039)<.296&&Math.abs(y+155.74)<.31)return Infinity
+  }
+  return 14.09
+ }
+ // Sample bay only. Furniture, balcony glazing and rear wall bound this aisle.
+ if(Math.abs(z-4.063)<.45&&Math.abs(x+497.0935)<1.97&&range(y,23,31.5)){
+  return Math.abs(x+497.0935)<.585&&range(y,25.53,30.81)?4.063:Infinity
+ }
  const extra=base.layer?.(x,y,z)
  if(Number.isFinite(extra))return extra
  // A missing strip at an upper gallery is an edge, never a route to the ground.
@@ -56,6 +68,14 @@ export function floorAt(base,x,y,z){
  return base.at(x,y)
 }
 export function levelName(x,y,h){
+ if(range(x,-55,-13)&&range(y,-158,-152)&&h>13.8)return '一食堂 · 临窗餐区示意'
+ if(Math.abs(x+497.0935)<1.7&&range(y,25,31)&&h>3.7)return '样板间示意 · 用地图离开'
+ if(range(x,428,435)&&range(y,-194,-154))return '中南讲堂 · 后门'
+ if(range(x,-437,-357)&&range(y,358,380))return h>3.76?'体育馆 · 南平台':'体育馆 · 南阶梯'
+ if(range(x,462,548)&&range(y,-354,-264)){
+  const u=(x-505)*.930418+(y+310)*.366501,v=(y+310)*.930418-(x-505)*.366501
+  if(Math.abs(u)<10&&range(v,-32.6,39.3))return '生命科学大楼 · '+(v>34.9?'入口台阶':v>11.35?'门厅':v>8.47?'内阶':v> -12?'内庭':'南侧通道')
+ }
  if(x>105&&x<117&&y>=-15&&y<6&&h>.43)return 'A 座'+(y< -4.63&&Math.abs(x-111)>2.1?(x<111?'西梯':'东梯'):'')+' · '+Math.max(1,Math.round((h-.83)/4.44)+1)+' 楼'
  if(y< -189&&y>=-251.6&&x>87.52&&x<134.64){
   for(const [c,side] of [[89.96,'西'],[132.18,'东']]){

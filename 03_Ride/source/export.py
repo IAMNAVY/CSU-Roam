@@ -151,7 +151,7 @@ for idx,(m,obs) in enumerate(objects.items()):
   terrain=collectionByObject.get(o.name,'').startswith('01 ')
   if terrain and not ('灯' in o.name or '桥' in o.name or '湖岸' in o.name):bandsel=np.zeros(len(f),dtype=int)
   else:
-   bandsel=np.where(area2>.66,0,np.where(area2>.038,1,2))
+   bandsel=np.where(area2>.66,0,np.where(area2>.021,1,2))
    if name.startswith('铭牌'):bandsel[:]=1
    if '市政' in name:bandsel[:]=2
   gx=np.floor(center[:,0]/84).astype('i');gz=np.floor(center[:,2]/84).astype('i')
