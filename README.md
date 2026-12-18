@@ -6,6 +6,12 @@
 
 这是非官方三维校园项目。模型依据公开地图、校园照片、全景和实地观察制作。部分层高、楼梯位置、门厅、施工区域与室内布局按视觉估计，不能用作现实导航。欢迎通过 [Issues](https://github.com/IAMNAVY/CSU-Roam/issues) 报告差异，或提交 PR。
 
+## 下载 Blender 全校模型
+
+[下载 CSU-Roam.blend（187 MB）](https://github.com/IAMNAVY/CSU-Roam/releases/download/campus-v1.0.0/CSU-Roam.blend) · [版本说明和 SHA-256 校验文件](https://github.com/IAMNAVY/CSU-Roam/releases/tag/campus-v1.0.0)
+
+用 Blender 5.3.1 直接打开，40 张贴图已打包在文件中。场景含 92 台相机，可以切换机位查看建筑、修改模型或渲染。骑行和步行交互在网页版中运行。
+
 ## 在本机运行
 
 安装 Node.js 18 或更新版本。在仓库根目录运行以下命令，然后打开 [本机试玩](http://127.0.0.1:8765/)。
@@ -27,7 +33,7 @@ node 03_Ride/serve.cjs
 
 ## 从哪里改
 
-- `docs/` 是 GitHub Pages 发布目录。网页使用 Three.js，模型、碰撞层和材质均在本地加载。
+- GitHub Pages 和 Cloudflare Pages 都从主分支的 `docs/` 发布。网页使用 Three.js，模型、碰撞层和材质均在本地加载。
 - `docs/ride.mjs` 处理步行、骑行、碰撞与脱困。`docs/levels.mjs` 判断所在楼层。
 - `01_Campus/` 包含生成校园的 Blender Python 脚本和米制基础数据，东为 X 正方向，北为 Y 正方向。`passages18.py` 同时生成楼梯几何和 `docs/scene/steps.json`。
 - `03_Ride/source/` 包含场景导出、路网、地面碰撞和光影数据处理脚本。可编辑的 Blender 主场景和静态 GLB 由脚本在本机生成。

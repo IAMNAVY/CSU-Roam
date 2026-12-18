@@ -26,6 +26,16 @@ python 03_Ride/source/ultra.py
 
 图集机位在 `01_Campus/light.py` 和 `01_Campus/survey_views.py`。额外的全景、烘焙与高清渲染脚本按 OptiX 环境编写，没有对应设备时可直接使用仓库中的现成数据。若只预览新模型，可把环境变量 CSU_STAGE 设为其他场景输出目录，并先复制 docs/scene 中的资源到那里。
 
+## 发布网页与模型
+
+提交 PR 时，[Campus site](https://github.com/IAMNAVY/CSU-Roam/actions/workflows/site.yml) 自动检查网页资源、通行和楼梯。PR 不会部署到正式站点。改动校园模型时，请一并提交生成脚本和更新后的 `docs/` 资源。发布流程不会运行 Blender。
+
+合入 `main` 后，GitHub Pages 从 `docs/` 发布。Cloudflare 部署任务会在测试通过后把同一目录上传到 [骑遇潇湘](https://ride.zonenan.pro/)，并逐个校验线上文件的 SHA-256。如需重试，可对 `main` 手动运行 Campus site。直接在 Cloudflare 上传的内容不会回写到仓库，后续发布会覆盖它。
+
+维护者在 GitHub 的 `cloudflare-production` 环境中管理 `CLOUDFLARE_ACCOUNT_ID` 和 `CLOUDFLARE_API_TOKEN`。轮换令牌时，使用部署账号的 Pages 编辑权限，更新环境密钥并手动运行一次工作流。
+
+完整的 Blender 场景作为 [Releases](https://github.com/IAMNAVY/CSU-Roam/releases) 附件单独发布。发布前请打包允许分发的贴图、清除本机路径，重新打开检查外部依赖，并随附 SHA-256 校验文件。新版本发布后请更新首页下载链接。
+
 ## 许可
 
 提交内容需有相应的再发布权限。原创贡献沿用项目许可。底图及独立素材请保留署名和授权信息。请勿提交密钥、缓存、原始实拍、个人目录、整份 .blend 或 .glb。
