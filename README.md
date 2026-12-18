@@ -8,21 +8,23 @@
 
 ## 下载 Blender 全校模型
 
-[下载 CSU-Roam.blend](https://github.com/IAMNAVY/CSU-Roam/releases/download/campus-v1.2.0/CSU-Roam.blend) · [版本说明和 SHA-256 校验文件](https://github.com/IAMNAVY/CSU-Roam/releases/tag/campus-v1.2.0)
+[下载 CSU-Roam.blend](https://github.com/IAMNAVY/CSU-Roam/releases/download/campus-v1.3.0/CSU-Roam.blend) · [版本说明和 SHA-256 校验文件](https://github.com/IAMNAVY/CSU-Roam/releases/tag/campus-v1.3.0)
 
-用 Blender 5.3.1 直接打开，40 张贴图已打包在文件中。场景含 99 台相机，可以切换机位查看建筑、修改模型或渲染。骑行和步行交互在网页版中运行。
+用 Blender 5.3.1 直接打开，40 张贴图已打包在文件中。场景含 104 台相机，可以切换机位查看建筑、修改模型或渲染。骑行和步行交互在网页版中运行。
 
 ## 试走教学楼
 
 | 起点 | 路线 |
 | --- | --- |
-| [A 座北门](https://ride.zonenan.pro/?start=36) | 进门后靠右上楼，在采光窗前折返，沿两侧走廊看向内院。 |
+| [A 座北门](https://ride.zonenan.pro/?start=36) | 走进[穿堂](https://ride.zonenan.pro/?start=44)，中间通向院内，两侧可上楼。 |
+| [B 座北梯](https://ride.zonenan.pro/?start=43) | 二楼北侧梯口，面向梯间，靠右上楼。 |
 | [B 座五楼由东向西](https://ride.zonenan.pro/?start=40&mode=stick) | 沿五楼走廊向西，过中部走廊，在西端左转进防火门下楼。 |
 | [B 座西端五楼](https://ride.zonenan.pro/?start=33) | 面向长窗下楼，经过四个标准层和下方较矮的架空层。 |
 | [C 座圆厅](https://ride.zonenan.pro/?start=30) | 从北门上二楼，向南从圆厅后廊转到东西两侧的连廊。 |
-| [D 座南门](https://ride.zonenan.pro/?start=37) | 从中央梯上半层，向两侧折返。二楼从侧廊接入 [西连廊](https://ride.zonenan.pro/?start=38) 或 [东连廊](https://ride.zonenan.pro/?start=39)。 |
+| [D 座南门](https://ride.zonenan.pro/?start=37) | 从两侧通道前往楼梯。二楼从侧廊接入 [西连廊](https://ride.zonenan.pro/?start=38) 或 [东连廊](https://ride.zonenan.pro/?start=39)。 |
+| [D 座东侧](https://ride.zonenan.pro/?start=41) · [D 座西侧](https://ride.zonenan.pro/?start=42) | 从二楼沿箭头下四段楼梯，第三处平台折返后再到一楼。 |
 
-四栋楼的梯间位置、朝向和敞开梯分布仍待逐处核对。B 座西梯参照实拍，A、C、D 座部分室内按现有模型估计。欢迎在 [Issues](https://github.com/IAMNAVY/CSU-Roam/issues) 注明楼栋、楼层、朝向和应当转弯的位置。
+参考了校内楼层索引与行走视频。A、B 的梯间布局和 D 座四段折返分别参照[教学楼上集](https://www.xiaohongshu.com/explore/6888745d0000000025026185)与[教学楼下集](https://www.xiaohongshu.com/explore/6889b585000000002501bf83)，A 座门厅、连廊走向还参考了[进楼实拍](https://www.douyin.com/video/7668017430472265371)与[课间行走视频](https://www.douyin.com/video/7570974450645783153)。楼梯尺寸、具体朝向、未拍到的对侧梯间及 C 座楼梯均有推定。欢迎在 [Issues](https://github.com/IAMNAVY/CSU-Roam/issues) 注明楼栋、楼层、朝向和应当转弯的位置。
 
 ## 在本机运行
 

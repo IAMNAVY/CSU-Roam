@@ -102,21 +102,24 @@ def longwalk(x,y0,y1,z,lev=1,w=3.86,cover=1):
   deck(x,c,Z-.34,w,L,.37,stone)
   for k in (-1,1):
    xx=x+k*(w/2-.126)
+   # Align truss openings with each D side landing, on both faces.
+   gaps=[(-251.65,-247.81),(-239.48,-235.74),(-201.67,-197.93)] if y0<-250 else []
+   def inOpening(a,b):return any(a<hi and b>lo for lo,hi in gaps)
    for dh in (.12,.48,.81,1.14):
-    if y0<-250 and (x-111)*k<0:
+    if gaps:
      for start,end in [(y0,-251.6),(-247.86,-239.48),(-235.74,-201.67),(-197.93,y1)]:
       deck(xx,(start+end)*.5,Z+dh,.055,end-start,.064,rubber)
     else:deck(xx,c,Z+dh,.055,L,.064,rubber)
    for j in range(ceil(L/2.8)):
     yy=y0+L*j/ceil(L/2.8)
-    if not (y0<-250 and (x-111)*k<0 and -251.6<yy< -247.86):deck(xx,yy,Z,.13,.15,3.98 if cover or i!=lev-1 else 1.24,rubber)
+    if not inOpening(yy-.1,yy+.1):deck(xx,yy,Z,.13,.15,3.98 if cover or i!=lev-1 else 1.24,rubber)
    n0=max(2,round(L/2.98))
    if z>5 and lev==1:
     for j in range(n0):
      p=V((xx,y0+L*j/n0,Z+.07 if j%2==0 else Z+3.91))
      q=V((xx,y0+L*(j+1)/n0,Z+3.91 if j%2==0 else Z+.07))
      # Keep the door bay of the D cross-bridge clear of diagonal braces.
-     if not (y0<-250 and (x-111)*k<0 and p.y< -247.81 and q.y> -251.66):
+     if not inOpening(p.y,q.y):
       pipe(p,q,.114,rubber,8)
     deck(xx,c,Z+3.67,.15,L,.31,rubber)
     deck(xx,c,Z-.22,.24,L,.23,rubber)
@@ -127,10 +130,11 @@ def longwalk(x,y0,y1,z,lev=1,w=3.86,cover=1):
     if -184<yy<-173:yy=-184.52
     if -142<yy<-116:yy=-142.8 if yy<-133 else -116 if yy>-123 else -129.2
     if lev==1:
+     if inOpening(yy-.3,yy+.3):continue
      pipe((xx,yy,.04),(xx,yy,Z-.18),.157,rubber,10)
      pipe((xx,yy,.02),(xx,yy,.46),.23,stone,10)
      for side in [-1,1]:
-      if y0<yy+3.5*side<y1:pipe((xx,yy,.36),(xx,yy+3.5*side,Z-.34),.107,rubber,8)
+      if y0<yy+3.5*side<y1 and not inOpening(yy-3.5,yy+3.5):pipe((xx,yy,.36),(xx,yy+3.5*side,Z-.34),.107,rubber,8)
     else:deck(xx,yy,.02,.39,.53,Z,stone)
  if cover:
   Z=z+4.04*lev
@@ -192,8 +196,10 @@ classroom(97,125,-72.3,-60.41,4,16.21)
 shaft(111,-66.93,15.04,12.05,17.5,1)
 classroom(25,38,-92,-71,5,22.21)
 classroom(207,217,-92,-68,5,22.21)
-classroom(90,99,-92,-67,5,22.18)
-classroom(124,133,-92,-67,5,22.18)
+# Two north returns flank the B lift hall. Keep the facade behind the stair window.
+classroom(90,97,-81.97,-67,5,22.18)
+classroom(125,133,-81.97,-67,5,22.18)
+for x in (93.5,129):deck(x,-87.14,22.13,7.06,10.35,.22,stone)
 run('courts')
 group('B3 · 门厅与采光层')
 
@@ -256,12 +262,17 @@ for z in [1.92,5.96,10,14.04,18.08]:
   wall(p,q,z-.36,.29,.51,stone);rail(p,q,z)
 for k in (-1,1):
  for xx in [8.34,12.33,16.06]:
-  deck(111+k*xx,-157.84,.14,.71,.71,22,cream)
+  deck(111+k*(17.37 if xx==16.06 else xx),-157.84,.14,.71,.71,22,cream)
   deck(111+k*xx,-152.87,.14,.71,.71,22,cream)
  for j in range(5):
   z=1.92+j*4.04
-  deck(111+k*12,-160.23,z,10,.22,3.96,chalk)
+  if j==1:
+   # The bridge sightline across the C lobby remains open on both sides.
+   deck(111+k*10.46,-160.23,z,6.93,.22,3.96,chalk)
+   deck(111+k*15.47,-160.23,z+3.14,3.12,.22,.82,chalk)
+  else:deck(111+k*12,-160.23,z,10,.22,3.96,chalk)
   for dx in (-2,2):
+   if j==1 and k*dx>0:continue
    deck(111+k*12+dx,-160.01,z+.02,1.43,.15,2.87,pewter)
    deck(111+k*12+dx,-159.926,z+2.21,1.18,.069,.49,blue)
   deck(111+k*11.97,-153.2,z-.29,11.16,2.77,.34,cream)
@@ -295,23 +306,13 @@ finish('C座 · 曲面竖井与南侧弧形回廊')
 group('CD · 跨路双连廊与中部架空')
 for xx in (94.32,127.82):
  longwalk(xx,-256.4,-167,5.98,1,3.46)
- for yy in (-196,-232.77):
-  shift=1 if xx>110 else -1
-  u=xx+shift*3.66
-  shaft(u,yy,3.76,6.74,13.02,1)
-  deck(xx,yy,9.976,3.98,6.81,.61,cream)
-  deck(xx,yy,5.57,3.98,6.8,.39,tile)
-  for iy in (-1,1):
-   for ix in (-1,1):deck(xx+ix*1.84,yy+iy*3.25,0,.25,.25,10.08,pewter)
-  curtain(u+shift*1.96,yy,.43,5.66,11.46,pi/2*shift,teal,.92)
- for y in [-199.8,-237.61,-249.73]:
+ shift=1 if xx>110 else -1
+ for y in [-249.73]:
   a,b=sorted((xx-shift*1.69,111))
-  if y!=-249.73:gallery((a,y),(b,y),1,3.9)
-  else:
-   wall((a,y),(b,y),5.44,3.9,.55,tile)
-   rail((a,y+1.87),(b,y+1.87),5.98)
-   for l,r in ((a,102.24),(104.89,b)) if shift<0 else ((a,117.11),(119.76,b)):
-    rail((l,y-1.87),(r,y-1.87),5.98)
+  wall((a,y),(b,y),5.44,3.9,.55,tile)
+  rail((a+3.5 if shift<0 else a,y+1.87),(b-3.5 if shift>0 else b,y+1.87),5.98)
+  for l,r in ((a+3.5,102.24),(104.89,b)) if shift<0 else ((a,117.11),(119.76,b-3.5)):
+   rail((l,y-1.87),(r,y-1.87),5.98)
 for k in (-1,1):
  for j in range(6):
   x=111+k*(21.6+j*8.53)
@@ -424,13 +425,18 @@ for sg,cx,cy,r,k in [(1,150.96,-194.42,77.66,5),(-1,65.18,-225.96,56.73,4)]:
  finish('东扇 · 环带采光井与边坡' if sg>0 else '西扇 · 环带采光井与边坡')
 for j in range(3):
  y=-208.2-j*26.31
- if j!=2:deck(111,y,.05,17.7,26.4,8.71,dark)
+ if j!=2:
+  # Separate teaching rooms either side of the east-west galleries.
+  for lo,hi in ([(-221.38,-201.74)] if j==0 else [(-235.62,-221.38),(-247.62,-239.6)]):
+   deck(111,(lo+hi)/2,.05,17.7,hi-lo,8.71,dark)
  deck(111,y+4.44,8.99,18.07,17.61,.32,rim)
  deck(111,y-8.78,8.91,17.97,8.82,.245,blue)
  for k in range(17):deck(102.21+1.071*k,y,9.28,.056,26.38,.087,zinc)
  for k in range(6):deck(111,y-13+k*1.52,9.21,17.92,.072,.08,pewter)
  for sg in (-1,1):
-  for k in range(6):deck(111+sg*8.98,y-12.8+k*4.36,.12,.51,.4,8.88,stone)
+  for k in range(6):
+   yy=y-12.8+k*4.36
+   if min(abs(yy-t) for t in [-237.61,-199.8,-249.73])>1.9:deck(111+sg*8.98,yy,.12,.51,.4,8.88,stone)
 for x0,x1,y0,y1 in [(65.23,87.41,-279.7,-226.12),(136.78,150.97,-268.22,-194.51),(2,-.99,-223.74,-217.12)]:
  for sg in (0,1):
   x=[x0,x1][sg]
@@ -440,9 +446,9 @@ for x0,x1,y0,y1 in [(65.23,87.41,-279.7,-226.12),(136.78,150.97,-268.22,-194.51)
   curtain((x0+x1)/2,y0-.12,.6,x1-x0,6.9,0,blue)
   for j in range(6):deck(x0+j*(x1-x0)/5,y0,.03,.76,1.35,8.35,cream)
 for xx in [94.36,127.86]:
- curtain(xx,-256.41,.17,3.9,9.7,0,blue)
-deck(111,-191,.14,32.76,7.39,4.79,blue)
-deck(111,-191,4.92,32.9,7.55,.37,stone)
+ curtain(xx,-256.41,3.12,3.9,6.75,0,blue)
+deck(111,-191,.14,28.78,7.39,4.79,blue)
+deck(111,-191,4.92,28.94,7.55,.37,stone)
 
 for q in [-1,1]:deck(111+9.35*q,-263,0,.61,24.3,4.6,stone)
 deck(111,-279.7,.08,18.08,11.27,.1,plaza)

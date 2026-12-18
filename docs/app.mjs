@@ -86,11 +86,15 @@ async function start(){
   ['B–C 东天桥上',129,-130,128.64,-144.58,Math.PI],
   ['B–C 西天桥上',93,-130,93.36,-144.58,Math.PI],
   ['A 座北门 · 梯厅',111,-4,111.84,9.17,Math.PI],
-  ['D 座南门 · 分流梯',111,-267,110.16,-285.41,0],
+  ['D 座南门 · 两侧通道',111,-267,110.16,-285.41,0],
   ['C–D 西连廊',94,-189,91.2,-180.4,Math.PI],
   ['C–D 东连廊',128,-189,131.2,-180.4,Math.PI],
-  ['B 座五楼 · 由东向西',180,-93,214.1,-110.62,0])
- const highStarts={32:[208.77,-97.65,18.576],33:[33.466,-97.65,18.576],34:[128.64,-117.3,6.043],35:[93.36,-117.3,6.043],38:[94.32,-171,6.023],39:[127.82,-171,6.023],40:[206,-93.69,18.576]}
+  ['B 座五楼 · 由东向西',180,-93,214.1,-110.62,0],
+  ['D 座东侧 · 二楼下楼',132,-200,131.2,-180.4,0],
+  ['D 座西侧 · 二楼下楼',90,-238,91.2,-180.4,0],
+  ['B 座北梯 · 二楼',129,-90,214.1,-110.62,0],
+  ['A 座穿堂 · 双侧楼梯',111,-5,111.84,9.17,Math.PI])
+ const highStarts={32:[208.77,-97.65,18.576],33:[33.466,-97.65,18.576],34:[128.64,-117.3,6.043],35:[93.36,-117.3,6.043],38:[94.32,-171,6.023],39:[127.82,-171,6.023],40:[206,-93.69,18.576],41:[131.098,-200.15,6.023],42:[88.878,-237.96,6.023],43:[129.37,-93.77,6.456],44:[111,-1.41,.83]}
  for(let i=hall;i<data.locations.length;i++){
   const stop=data.locations[i],x=stop[3],y=stop[4],a=stop[5]
   let ok=false
@@ -106,6 +110,24 @@ async function start(){
  $('hud').append(stepHint)
  function guideStairs(){
   const {x,y,h,walking}=rider
+  // Follow the actual left-hand descent, including the intermediate return
+  // beside the door where there is no exit until the fourth flight.
+  if(walking&&performance.now()>=toastAt&&(rider.id===41||rider.id===42)){
+   const c=rider.id===41?132.18:89.96,y0=rider.id===41?-199.8:-237.61
+   if(Math.abs(x-c)<2.19&&y>=y0-1.39&&y<=y0+6.05&&h<=6.04){
+    const north=y>y0+4.18,south=y<y0+1.4
+    const exit=h<.3&&south
+    let tx=c+(north?1:south?-1:Math.sign(x-c))*1.082
+    let ty=north?y0+5.11:y0
+    const turn=(north||south)&&Math.abs(tx-x)>.425
+    if(exit){tx=c+(c>111?-4.36:4.36);ty=y0}
+    else if(!turn)ty=tx<c?y0+5.11:y0
+    const label=exit?'一楼出口':turn?'平台折返':'下楼 '+Math.min(4,Math.floor((6.023-h)*4/5.763+.001)+1)+'/4'
+    stepHint.hidden=false
+    stepHint.textContent=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round((Math.atan2(tx-x,ty-y)-rider.a)*4/Math.PI)%8+8)%8]+'　'+label
+    return
+   }
+  }
   if(walking&&performance.now()>=toastAt&&y> -108.15&&y< -92.1&&(x>206.8&&x<217.3||x>24.7&&x<38)){
    const east=x>110,c=east?210.1:34.8,exit=east?214.73:28.49,mid=-103.25
    const down=rider.id===32||rider.id===33||rider.id===40
@@ -163,7 +185,7 @@ async function start(){
  const openPanorama=panoramas(panorama,resetKeys)
  $('panoramaBtn').onclick=()=>openPanorama(rider.x< -510?'67':rider.x< -100?'68':'72')
  function showStop(i){
-  resetKeys();action=null;rider.place(i);if(i<hall||i===28||i===29)first=false;if(i>=hall&&![28,29].includes(i)){if(rider.dismount()){first=true;if(highStarts[i]){[rider.x,rider.y,rider.h]=highStarts[i];rider.a=i===40?-Math.PI/2:Math.PI}}}syncMode();yaw=0;pitch=i===32||i===33?.36:0;planner.close();dirty=true;world.dirty=true;prevHud=-1000
+  resetKeys();action=null;rider.place(i);if(i<hall||i===28||i===29)first=false;if(i>=hall&&![28,29].includes(i)){if(rider.dismount()){first=true;if(highStarts[i]){[rider.x,rider.y,rider.h]=highStarts[i];rider.a=i===40?-Math.PI/2:i>=41&&i<=43?0:Math.PI}}}syncMode();yaw=0;pitch=[32,33,41,42].includes(i)?.36:0;planner.close();dirty=true;world.dirty=true;prevHud=-1000
   if(i>=hall){$('toast').classList.remove('on');toastAt=0}else if(ready)notice(data.locations[i][0])
  }
  function setFirst(){first=!first;dirty=true;world.dirty=true;yaw=pitch=0;notice(first?'第一人称':'第三人称')}

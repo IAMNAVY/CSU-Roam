@@ -3,11 +3,13 @@
 const runs=[[65.2,1],[65.2,-1],[135,1],[180.7,1]]
 const range=(v,lo,hi)=>v>=lo&&v<=hi
 export function floorAt(base,x,y,z){
+ // Two structural piers at the bridge mouths flank the through route.
+ if(z>5.52&&z<6.46&&Math.abs(y+157.84)<.42&&Math.abs(Math.abs(x-111)-17.37)<.36)return Infinity
  const extra=base.layer?.(x,y,z)
  if(Number.isFinite(extra))return extra
  // A missing strip at an upper gallery is an edge, never a route to the ground.
  if(z>1.22&&range(x,104.9,117.1)&&range(y,-15.3,1.9))return Infinity
- if(z>2.19&&range(x,91.9,130.3)&&range(y,-276.2,-168.15))return Infinity
+ if(z>1.09&&range(x,87.35,134.77)&&range(y,-276.2,-168.15))return Infinity
  // Elevation alone cannot connect a bridge to the lane underneath.
  if(z>1.05&&x>=24&&x<=218&&y<=-95.32&&y>=-168.2&&
     (y<=-147.83||y>=-108.11||Math.abs(x-93.36)<2.6||Math.abs(x-128.64)<2.6)
@@ -54,9 +56,20 @@ export function floorAt(base,x,y,z){
  return base.at(x,y)
 }
 export function levelName(x,y,h){
- if(x>105&&x<117&&y>=-15&&y<6&&h>.43)return 'A 座 · '+Math.max(1,Math.round((h-.83)/4.44)+1)+' 楼'
+ if(x>105&&x<117&&y>=-15&&y<6&&h>.43)return 'A 座'+(y< -4.63&&Math.abs(x-111)>2.1?(x<111?'西梯':'东梯'):'')+' · '+Math.max(1,Math.round((h-.83)/4.44)+1)+' 楼'
+ if(y< -189&&y>=-251.6&&x>87.52&&x<134.64){
+  for(const [c,side] of [[89.96,'西'],[132.18,'东']]){
+   for(const y0 of [-199.8,-237.61]){
+    if(Math.abs(x-c)<2.22&&y>=y0-1.4&&y<y0+6.06){
+     const level=(h-.26)/5.763,near=Math.abs(level-Math.round(level))<.02
+     return 'D 座'+side+'侧'+(y0> -210?'北梯':'南梯')+' · '+(near?(1+Math.round(level))+' 楼':'折返梯')
+    }
+   }
+  }
+  if(y< -198.4||h>10)return 'D 座 · '+(h>10?'三楼':h>5.7?'二楼':'一楼')
+ }
  if(h>5.7&&y< -167.9&&y>=-256.3&&x>92&&x<130&&(y>-247.7||x<102||x>120))return 'C–D · '+(x<111?'西':'东')+'连廊'
- if(x>=102&&x<=120&&y< -247.7&&y>=-283.4&&h>.32)return 'D 座 · '+(h>5.88?'二层回廊':h>1.91?'南厅楼梯':'南入口')
+ if(x>=102&&x<=120&&y< -247.7&&y>=-283.4&&h>.32)return 'D 座 · '+(h>5.88?'二层回廊':y< -266?'南入口':'一层侧廊')
  if(h>5.7&&y< -107&&y> -152.15&&Math.min(Math.abs(x-128.64),Math.abs(x-93.36))<2.43)return 'B–C · '+(x>111?'东':'西')+'连廊'
  if(y< -148.5&&y> -167.91&&x>19&&x<212&&h>.55)return 'C 座 · '+Math.max(1,Math.round((h-1.97)/4.04)+1)+' 楼'
  if(x>360&&x<383&&y< -86&&y> -111&&h>1.3)return '图书馆 · 西门厅'
@@ -69,6 +82,7 @@ export function levelName(x,y,h){
   }
   if(x>=99.26&&x<=122.74&&h>5.94&&y> -95.42)return 'B 座中廊 · '+floor+' 楼'
  }
+ if(y>=-92.1&&y< -83.4&&Math.min(Math.abs(x-93.54),Math.abs(x-129.37))<2.19&&h>2.1)return 'B 座北侧'+(x<111?'西梯':'东梯')+' · '+(1+Math.round((h-2.416)/4.04))+' 楼'
  if(y< -76&&y> -107.4&&x>=25&&x<=217&&h>.56)return 'B 座 · '+Math.max(1,Math.round((h-2.39)/4.04)+1)+' 楼'
  if(x< -16&&x> -54&&y< -148&&y> -160&&h>1)return '一食堂 · '+(h>4.82?'二楼':'扶梯')
  return ''

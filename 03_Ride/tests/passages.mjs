@@ -74,27 +74,64 @@ for(const [x,c] of [[214.94,210.1],[28.49,34.8]]){
  assert(r.h<.38)
  })
 }
-check('A north entrance to top and back',()=>{
- start(111,8,.15)
- const path=[[111,-3.2]]
- for(let i=0;i<3;i++)path.push([109.633,-3.2],[109.633,-10.11],[112.367,-10.11],[112.367,-3.2])
- path.push([115.32,-3.2],[115.32,-13.41])
- for(const p of path)walk(...p)
- assert(r.h>14)
- for(const p of path.reverse())walk(...p)
- walk(111,8)
- assert(r.h<.38)
-})
-for(const side of [-1,1])check('D south hall to C via '+side,()=>{
- const x=side===1?127.82:94.32
- start(111,-285,.15)
- const path=[[111,-260.42],[111+side*4.047,-260.42],[111+side*4.047,-268.15],
-  [111+side*7.38,-268.15],[111+side*7.38,-249.73],[x,-249.73],[x,-163.01],[111,-163.01],[111,-155.42]]
- for(const p of path)walk(...p)
- assert(Math.abs(r.h-6.01)<.07)
- for(const p of path.reverse())walk(...p)
- walk(111,-285)
- assert(r.h<.4)
+for(const side of [-1,1]){
+ check('A north entrance to top and back '+side,()=>{
+  start(111,8,.15)
+  const c=111+side*3.984,path=[[111,-3.21],[c,-3.21]]
+  for(let i=0;i<3;i++)path.push([c+.902,-6.02],[c+.902,-12.15],[c-.902,-12.15],[c-.902,-6.02])
+  path.push([c,-3.21],[111,-3.21],[111,-13.41])
+  for(const p of path)walk(...p)
+  assert(r.h>14)
+  for(const p of path.reverse())walk(...p)
+  walk(111,8)
+  assert(r.h<.38)
+ })
+ check('B north stair '+side,()=>{
+  const c=side>0?129.37:93.54
+  start(c,-93.7,2.416)
+  const path=[[c,-93.7]]
+  for(let i=0;i<4;i++)path.push([c+1.057,-90.68],[c+1.057,-84.71],[c-1.057,-84.71],[c-1.057,-90.68])
+  for(const p of path)walk(...p)
+  assert(r.h>18.5)
+  for(const p of path.reverse())walk(...p)
+  assert(Math.abs(r.h-2.416)<.04)
+ })
+ const x=side===1?127.82:94.32,c=x+side*4.36
+ for(const y of [-199.8,-237.61])check('D four flights to C '+[side,y],()=>{
+  const a=111+side*7.383
+  start(111,-285,.15)
+  const path=[[111,-269.42],[a,-269.42],[a,-249.73],[x,-249.73],[x,y],[c,y]]
+  for(let i=0;i<2;i++)path.push([c+1.082,y],[c+1.082,y+5.11],[c-1.082,y+5.11],[c-1.082,y])
+  path.push([x,y],[x,-163.01],[111,-163.01],[111,-155.42])
+  for(const p of path)walk(...p)
+  assert(Math.abs(r.h-6.01)<.07)
+  for(const p of path.reverse())walk(...p)
+  walk(111,-285)
+  assert(r.h<.38)
+ })
+ check('D upper return '+side,()=>{
+  const y=-199.8
+  start(x,y,6.023)
+  const path=[[x,y],[c,y]]
+  for(let i=0;i<2;i++)path.push([c+1.082,y],[c+1.082,y+5.11],[c-1.082,y+5.11],[c-1.082,y])
+  path.push([x,y])
+  for(const p of path)walk(...p)
+  assert(Math.abs(r.h-11.786)<.05)
+  for(const p of path.reverse())walk(...p)
+  assert(Math.abs(r.h-6.023)<.05)
+ })
+ check('Through C between bridges '+side,()=>{
+  const u=side===1?128.64:93.36
+  start(u,-133,6.043)
+  const path=[[u,-133],[u,-155.38],[x,-155.38],[x,-199.8]]
+  for(const p of path)walk(...p)
+  for(const p of path.reverse())walk(...p)
+  assert(Math.abs(r.h-6.043)<.05)
+ })
+}
+check('A central passage',()=>{start(111,8,.15);walk(111,-17.3);walk(111,8)})
+for(const y of [-199.8,-237.61])for(const h of y===-199.8?[.26,6.023,11.786]:[.26,6.023])check('D cross hall '+[y,h],()=>{
+ start(94.32,y,h);walk(127.82,y);walk(94.32,y);assert(Math.abs(r.h-h)<.04)
 })
 for(const [sg,cx,cy,rad,n] of [[1,150.96,-194.42,77.66,5],[-1,65.18,-225.96,56.73,4]]){
  const a=Math.PI*.5/n,point=(s,v)=>[cx+sg*(Math.cos(a)*rad*s+Math.sin(a)*v),cy-Math.sin(a)*rad*s+Math.cos(a)*v]
