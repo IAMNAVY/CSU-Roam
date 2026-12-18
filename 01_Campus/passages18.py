@@ -70,6 +70,26 @@ def access18():
   deck(x,y,z+2.657,w,.32,.118,steel)
   deck(x,y,z+2.775,w+.226,.24,1.035,chalk)
   deck(x,y,z+.003,w,.286,.014,darkstone)
+ def westPortal(c,n,z):
+  # Four narrower leaves distinguish the west fire doors from the long glass wall.
+  # Two leaves rest in the frame and the others swing into the stair enclosure.
+  for sg in (-1,1):
+   deck(c+sg*1.98,n,z,.117,.236,2.723,steel)
+   deck(c+sg*1.631,n,z+.021,.592,.083,2.598,steel)
+   deck(c+sg*1.63,n-.045,z+.134,.514,.024,.232,pewter)
+  for pivot,width,angle in [(-.437,.876,-1.52),(1.311,1.231,-1.39)]:
+   x=c+pivot
+   for off in (-.046,.046):
+    span(x,n,angle,width*.5,off,z+.047,width,.038,2.541,steel)
+    span(x,n,angle,width*.5,off*1.59,z+.202,width-.087,.014,.186,pewter)
+    span(x,n,angle,width*.83,off*2.15,z+.98,.168,.048,.032,nickel)
+   for ht in (.24,1.32,2.35):tube(x,n,z+ht,z+ht+.166,.021,nickel)
+   span(x,n,angle,.223,.084,z+2.439,.327,.088,.081,nickel)
+   pipe((x,n,z+2.618),(*coords2(x,n,angle,.306,.084),z+2.524),.012,nickel,7)
+  deck(c,n,z+2.615,4.04,.248,.119,steel)
+  deck(c,n,z+2.734,4.13,.251,1.306,chalk)
+  deck(c,n,z+.003,3.95,.361,.014,darkstone)
+  for u in (-.18,.18):deck(c,n+u,z+.017,3.94,.013,.004,trim)
  def tower(c,front,label,link):
   group('78 · B座 / '+label)
   # Two full flights per storey with a shorter pair below floor 1.
@@ -98,11 +118,19 @@ def access18():
   for j in range(6):
    z=[.215,2.416,6.456,10.496,14.536,18.576][j]
    landing(c-2.69,c+2.69,start,n,z)
-   trace(c-2.5,c+2.5,start-.006,n-.25,z)
-   if j:door(c,n,z,3.95,1.46 if j%2 else 1.42)
+   if c<50 and j:
+    trace(c-2.5,c+2.5,start-.006,n-1.32,z)
+    trace(c-2.5,c-.608,n-1.33,n-.25,z)
+    trace(c-.308,c+1.172,n-1.33,n-.25,z)
+   else:trace(c-2.5,c+2.5,start-.006,n-.25,z)
+   if j and c<50:westPortal(c,n,z)
+   elif j:door(c,n,z,3.95,1.46 if j%2 else 1.42)
    else:
     for side in (-1,1):deck(c+1.98*side,n-.007,.171,.113,.31,2.039,steel)
-   trace(c-1.49,c+1.49,n-.32,n+.53,z)
+   if c<50 and j:
+    trace(c-1.235,c-.61,n-.4,n+.53,z)
+    trace(c-.305,c+1.164,n-.4,n+.53,z)
+   else:trace(c-1.49,c+1.49,n-.32,n+.53,z)
    for sg in [-1,1]:
     deck(c+sg*2.442,n,z,.802,.236,2.335 if not j else 4.034,chalk)
    tube(c+2.459,n-.412,z,z+(2.204 if not j else 4.04),.062,scarlet)
@@ -213,6 +241,40 @@ def access18():
  tower(210.1,-104.38,'图书馆侧东端楼梯',False)
  tower(125.7,-107.24,'东连廊楼梯',True)
  tower(96.3,-107.24,'西连廊楼梯',True)
+ # The wings share a through route above the high ground entrance.
+ # Keep the floor at the wing datum under the central roof, and leave the
+ # open space below the first crossing free of a fictitious ground passage.
+ group('78B · B座中部横廊')
+ for j in range(1,5):
+  z=2.416+4.04*j
+  landing(99.26,122.74,-95.42,-92.06,z)
+  trace(99.15,122.85,-95.17,-92.33,z)
+  for side in (-1,1):
+   y=-93.74+side*1.612
+   deck(111,y,z,23.476,.092,.146,trim)
+   for i in range(6):
+    x=99.26+(i+.5)*23.48/6
+    deck(x,y,z+.128,3.912,.182,.732,chalk)
+    deck(x,y,z+.842,3.912,.251,.067,darkstone)
+    deck(x,y,z+3.13,3.912,.191,.68,chalk)
+    for k in range(3):
+     xx=x+(k-1)*1.304
+     deck(xx,y,z+.913,1.267,.027,2.214,clean)
+     deck(xx-.652,y,z+.892,.066,.136,2.249,frameBlack9)
+     deck(xx,y,z+2.549,1.307,.135,.051,frameBlack9)
+    deck(x-1.93,y,z,.186,.279,3.798,veneer)
+  deck(111,-93.74,z+3.518,23.49,3.33,.115,chalk)
+  for i in range(6):
+   x=100.98+i*3.998
+   tube(x,-93.74,z+3.475,z+3.527,.138,pewter)
+   tube(x,-93.74,z+3.468,z+3.478,.118,cold)
+   if i%2: bounceB('B座 · 中部横廊',x,-93.74,z+3.343,213,3.94,1.87,'fff4e4')
+   deck(x,-93.74,z+.005,.113,1.175,.008,darkstone)
+  for x in (99.48,122.52):
+   deck(x,-93.74,z+.006,.139,3.17,.005,darkstone)
+   deck(x,-93.74,z+3.158,.096,.739,.259,way)
+   deck(x,-93.74,z+3.412,.023,.023,.141,nickel)
+ finish('B座 · 东西梯厅之间的高层走廊')
  group('79 · B–C / 桥面与圆厅')
  for x in [93.36,128.64]:
   trace(x-1.681,x+1.681,-152.79,-107.78,6.043)
@@ -240,11 +302,18 @@ def access18():
    deck(x,-152.87,z,.79,.79,.104,darkstone)
   for x in (104,118):
    tube(x,-155.93,z,z+4.02,.12,nickel)
+  # A guard replaces the missing ascending flight on the top storey.
+  if j==4:guard((111.02,-154.17),(113.39,-154.17),z)
   if j<4:
    mid=z+2.02
    landing(108.59,113.41,-150.82,-149.49,mid)
    trace(108.77,113.23,-150.821,-149.67,mid)
    guard((108.77,-149.58),(113.23,-149.58),mid)
+   for side in (-1,1):
+    guard((111+side*2.32,-149.61),(111+side*2.32,-150.82),mid)
+   path([(111.129,-150.84,mid+1.002),(111.121,-150.735,mid+1.002),
+         (111,-150.67,mid+1.002),(110.879,-150.735,mid+1.002),
+         (110.871,-150.84,mid+1.002)],.035,nickel)
    steps(112.205,-154.18,-150.82,z,mid,12,2.313,-1)
    steps(109.795,-150.82,-154.18,mid,zz,12,2.313,1)
   for xx in [108.49,113.51]:

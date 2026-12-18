@@ -109,4 +109,23 @@ check('a parked bike below the bridge only blocks street level',()=>{
  assert(r.fits(r.x,r.y,0))
  r.h=.24;assert(!r.fits(r.x,r.y,0))
 })
+for(let i=1;i<5;i++)check('B through gallery level '+(i+1),()=>{
+ const z=2.416+4.04*i
+ start(206,-93.69,z)
+ for(const x of [169,123.4,98.5,61,34.8])walk(x,-93.69)
+ assert(Math.abs(r.h-z)<.05)
+ if(i===4){
+  walk(34.8,-97.15)
+  for(let j=0;j<5;j++){
+   for(const p of [[33.466,-97.15],[33.466,-103.14],[36.134,-103.14],[36.134,-97.15]])walk(...p)
+  }
+  for(const p of [[34.8,-97.15],[34.8,-93.69],[28.49,-93.69],[28.49,-110.62]])walk(...p)
+  assert(r.h<.4)
+ }
+})
+check('B west door leaves',()=>{
+ start(34.8,-95.46,18.576)
+ assert(!r.fits(34.36,-95.46,0))
+ assert(r.fits(33.9,-95.46,0))
+})
 if(err)process.exitCode=1

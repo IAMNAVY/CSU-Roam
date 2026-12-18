@@ -88,8 +88,9 @@ async function start(){
   ['A 座北门 · 梯厅',111,-4,111.84,9.17,Math.PI],
   ['D 座南门 · 分流梯',111,-267,110.16,-285.41,0],
   ['C–D 西连廊',94,-189,91.2,-180.4,Math.PI],
-  ['C–D 东连廊',128,-189,131.2,-180.4,Math.PI])
- const highStarts={32:[208.77,-97.65,18.576],33:[33.466,-97.65,18.576],34:[128.64,-117.3,6.043],35:[93.36,-117.3,6.043],38:[94.32,-171,6.023],39:[127.82,-171,6.023]}
+  ['C–D 东连廊',128,-189,131.2,-180.4,Math.PI],
+  ['B 座五楼 · 由东向西',180,-93,214.1,-110.62,0])
+ const highStarts={32:[208.77,-97.65,18.576],33:[33.466,-97.65,18.576],34:[128.64,-117.3,6.043],35:[93.36,-117.3,6.043],38:[94.32,-171,6.023],39:[127.82,-171,6.023],40:[206,-93.69,18.576]}
  for(let i=hall;i<data.locations.length;i++){
   const stop=data.locations[i],x=stop[3],y=stop[4],a=stop[5]
   let ok=false
@@ -107,9 +108,12 @@ async function start(){
   const {x,y,h,walking}=rider
   if(walking&&performance.now()>=toastAt&&y> -108.15&&y< -92.1&&(x>206.8&&x<217.3||x>24.7&&x<38)){
    const east=x>110,c=east?210.1:34.8,exit=east?214.73:28.49,mid=-103.25
-   const down=rider.id===32||rider.id===33
+   const down=rider.id===32||rider.id===33||rider.id===40
    let tx=c,ty=-93.79,word='进入梯间'
-   if(h<.54&&y> -95.39){
+   if(down&&h>18.42&&y> -95.39){
+    word='进入楼梯间'
+    if(Math.abs(x-c)<.4)ty=-97.18
+   }else if(h<.54&&y> -95.39){
     if(down){tx=exit;word='前往出口';if(Math.abs(x-exit)<.54)ty=-109}
     else if(Math.abs(x-c)<.52)ty=-97.03
    }else if(h<.53&&Math.abs(x-c)>2.71){tx=exit;ty=-93.87;word='沿通道直行'}
@@ -159,7 +163,7 @@ async function start(){
  const openPanorama=panoramas(panorama,resetKeys)
  $('panoramaBtn').onclick=()=>openPanorama(rider.x< -510?'67':rider.x< -100?'68':'72')
  function showStop(i){
-  resetKeys();action=null;rider.place(i);if(i<hall||i===28||i===29)first=false;if(i>=hall&&![28,29].includes(i)){if(rider.dismount()){first=true;if(highStarts[i]){[rider.x,rider.y,rider.h]=highStarts[i];rider.a=Math.PI}}}syncMode();yaw=0;pitch=i===32||i===33?.36:0;planner.close();dirty=true;world.dirty=true;prevHud=-1000
+  resetKeys();action=null;rider.place(i);if(i<hall||i===28||i===29)first=false;if(i>=hall&&![28,29].includes(i)){if(rider.dismount()){first=true;if(highStarts[i]){[rider.x,rider.y,rider.h]=highStarts[i];rider.a=i===40?-Math.PI/2:Math.PI}}}syncMode();yaw=0;pitch=i===32||i===33?.36:0;planner.close();dirty=true;world.dirty=true;prevHud=-1000
   if(i>=hall){$('toast').classList.remove('on');toastAt=0}else if(ready)notice(data.locations[i][0])
  }
  function setFirst(){first=!first;dirty=true;world.dirty=true;yaw=pitch=0;notice(first?'第一人称':'第三人称')}

@@ -60,6 +60,15 @@ export function levelName(x,y,h){
  if(h>5.7&&y< -107&&y> -152.15&&Math.min(Math.abs(x-128.64),Math.abs(x-93.36))<2.43)return 'B–C · '+(x>111?'东':'西')+'连廊'
  if(y< -148.5&&y> -167.91&&x>19&&x<212&&h>.55)return 'C 座 · '+Math.max(1,Math.round((h-1.97)/4.04)+1)+' 楼'
  if(x>360&&x<383&&y< -86&&y> -111&&h>1.3)return '图书馆 · 西门厅'
+ if(x>25&&x<217&&y< -92.1&&y> -107.8&&h>1.07){
+  const floor=Math.max(1,Math.round((h-2.416)/4.04)+1)
+  if(y< -95.42){
+   for(const [c,side] of [[34.8,'西梯'],[96.3,'西连廊梯'],[125.7,'东连廊梯'],[210.1,'东梯']]){
+    if(Math.abs(x-c)<2.72)return 'B 座'+side+' · '+(h<2.34?'架空层':floor+' 楼')
+   }
+  }
+  if(x>=99.26&&x<=122.74&&h>5.94&&y> -95.42)return 'B 座中廊 · '+floor+' 楼'
+ }
  if(y< -76&&y> -107.4&&x>=25&&x<=217&&h>.56)return 'B 座 · '+Math.max(1,Math.round((h-2.39)/4.04)+1)+' 楼'
  if(x< -16&&x> -54&&y< -148&&y> -160&&h>1)return '一食堂 · '+(h>4.82?'二楼':'扶梯')
  return ''

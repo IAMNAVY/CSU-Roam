@@ -123,9 +123,20 @@ def sideStairs(xx,sg):
    bot=z+.1683+2.02*f
    for off in (1.077,.931,.21):
     pipe((xx+sg*u,y+1.142,bot+off),(xx+sg*(u+3.421),y+1.142,bot+1.8517+off),.034 if off>1 else .024,nickel)
+   # Laminated infill follows both flights. Do not close off the intermediate landing.
+   for bay in range(4):
+    def inset(t,h):return (xx+sg*(u+t*3.421),y+1.142,bot+1.8517*t+h)
+    a=bay*.25+.014;b=a+.222
+    mesh([inset(a,.247),inset(b,.247),inset(b,.896),inset(a,.896)],[(0,1,2,3)],smoke)
+    for t in (a+.015,b-.015):
+     for h in (.311,.831):
+      xg,yg,zg=inset(t,h)
+      pipe((xg,yg-.022,zg),(xg,yg+.022,zg),.027,nickel,8)
    pipe((xx+sg*u,y-1.079,bot+.98),(xx+sg*(u+3.421),y-1.079,bot+2.8317),.035,nickel)
    v=[(xx+sg*(u+k),y+i,bot+t+dz) for k,t in [(0,0),(3.42,1.85)] for i,dz in [(-1.23,-.47),(1.23,-.47),(1.23,-.16),(-1.23,-.16)]]
    mesh(v,faces6,veneer)
+  for yb,h in [(y+1.142,1.077),(y-1.079,.98)]:
+   path([(xx+sg*5.481,yb,z+2.02+h),(xx+sg*5.708,yb,z+2.02+h),(xx+sg*6.719,yb,z+2.02+h),(xx+sg*7.012,yb,z+2.1883+h)],.034,nickel)
   deck(xx+sg*6.246,y,z+1.794,1.234,w,.23,terra)
   guard((xx+sg*5.64,y+1.142),(xx+sg*6.88,y+1.142),z+2.02)
   deck(xx+sg*11.58,y,z+3.792,2.04,w+.16,.264,terra)
@@ -249,5 +260,3 @@ for left,right,brx in [(37.86,90,65.2),(133,207,180.7)]:
   tube(xx,-77.64,.15,22.37,.076,zinc)
   for k in range(10):tube(xx,-77.64,.51+2.11*k,.59+2.11*k,.11,rubber)
  finish('B座 · 走廊、不锈钢夹胶护栏、排水管、室外机和四组双跑楼梯')
-
-
