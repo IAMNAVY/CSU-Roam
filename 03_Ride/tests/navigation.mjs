@@ -76,3 +76,32 @@ console.log('food PASS')
  step(40,{});assert.equal(rider.speed,0)
  console.log('analog steering PASS')
 }
+
+// Oblique contact must preserve the clear component of motion without crossing a wall.
+for(const foot of [false,true])for(const angle of [0,.47,Math.PI/2,-.66]){
+ const nx=Math.sin(angle),ny=Math.cos(angle)
+ const surface={at:(x,y)=>x*nx+y*ny>3?Infinity:0}
+ const m=new Rider({locations:Array(18).fill(['',0,0,0,0,angle+.93])},surface)
+ m.walking=foot
+ for(let i=0;i<(foot?240:130);i++){
+  m.tick(.02,{up:true})
+  assert(!m.impact&&m.walking===foot)
+  assert(m.fits(m.x,m.y,m.a))
+ }
+ assert(m.x*nx+m.y*ny<=3)
+ assert(m.x*ny-m.y*nx>8,'lost forward motion on a glancing hit')
+ assert(!m.blocked)
+}
+for(const walking of [false,true]){
+ const m=new Rider({locations:Array(18).fill(['',0,0,0,0,0])},{at:(x,y)=>y>.99||x>1.8?Infinity:0})
+ m.walking=walking
+ for(let i=0;i<80;i++)m.tick(.02,{up:true})
+ assert(m.y<=.99&&Math.abs(m.x)<1e-5&&!m.impact)
+ if(walking){
+  for(let i=0;i<140;i++)m.tick(.02,{analogX:1,analogY:.5})
+  assert(m.x>1.5&&m.x<=1.8&&m.y<=.99)
+ }
+ for(let i=0;i<60;i++)m.tick(.02,{down:true})
+ assert(!m.blocked&&m.y<0)
+}
+console.log('wall sliding and corner exits PASS')

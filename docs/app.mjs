@@ -69,7 +69,7 @@ async function start(){
  const r=await fetch('./scene/map.json');if(!r.ok)throw new Error('map')
  const [data,buf,steps]=await Promise.all([r.json(),unzip('ground'),fetch('./scene/steps.json').then(res=>{if(!res.ok)throw Error('楼层数据');return res.json()})])
  const rider=new Rider(data,new Surface(buf,steps)),world=new World(game,small),bike=scooter(world.scene)
- let first=false,ready=false,dirty=true,drag=null,yaw=0,pitch=0,heldUntil=0,last=performance.now(),prevHud=-1000,edgeAt=0
+ let first=false,ready=false,dirty=true,drag=null,yaw=0,pitch=0,heldUntil=0,last=performance.now(),prevHud=-1000
  let action=null,zoom=T.MathUtils.clamp(+prefs.zoom||1,.55,2.75),pinch=0
  const fingers=new Map()
  const hall=data.locations.length
@@ -179,10 +179,10 @@ async function start(){
   action=null;resetKeys()
   const kind=rider.unstuck()
   yaw=pitch=0;first=rider.walking;syncMode();guide.close();settings.close()
-  $('escapeNow').hidden=true;prevHud=-300;world.dirty=dirty=true
+  prevHud=-300;world.dirty=dirty=true
   notice(({trail:'已退回最近通过的位置',near:'已移至附近空位',bike:'已回到停车处',start:'已回到当前起点'})[kind])
  }
- $('unstuck').onclick=$('escapeNow').onclick=untangle
+ $('unstuck').onclick=untangle
  function rescue(){action=null;const foot=rider.walking;resetKeys();rider.reset();syncMode();yaw=pitch=0;guide.close();settings.close();prevHud=-1000;dirty=true;world.dirty=true;notice(foot?'已返回电动车':'已回到安全位置')}
  function walk(){
   if(action)return
@@ -366,12 +366,9 @@ async function start(){
     if(moving)settle=now+260
     if(rider.impact){
      rider.impact=null;resetKeys();actionFor('fall',rider,rider.parked);syncMode()
-     notice('碰撞摔车 · 靠近电动车按 E 扶起上车',3200)
     }
    }
    if(!rider.walking&&!drag&&moving&&now>heldUntil&&(Math.abs(yaw)+Math.abs(pitch))>.001){yaw*=Math.exp(-dt*4.2);pitch*=Math.exp(-dt*4.2)}
-   $('escapeNow').hidden=!rider.blocked
-   if(rider.blocked&&now>edgeAt){edgeAt=now+3900;notice(rider.walking?'可以换方向，或按 U 脱离卡死':'前方有障碍，可倒车或按 U 脱离卡死',1650)}
    if(dirty||world.dirty||now<settle){
     const {x,y,a,h}=rider
     const vehicle=rider.parked||rider

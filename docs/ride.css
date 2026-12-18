@@ -9,7 +9,8 @@ header{position:absolute;left:var(--pad);right:var(--pad);top:max(env(safe-area-
 h1{font-weight:720;font-size:20px;letter-spacing:.08em;margin:0 0 2px}#place{font-size:12px;color:#d9e9f2;display:block;max-width:13em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .tools{gap:9px}.tools button{border-radius:50%;height:46px;width:46px;justify-content:center}.tools button:first-child{width:auto;border-radius:28px;gap:7px;padding:0 17px;font-weight:600}
 .tools svg{width:23px;height:23px;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.tools button:hover,.touch button:active{background:#215777}
+@media(hover:hover) and (pointer:fine){.tools button:hover{background:#215777}}
+.touch button:active{background:#215777}
 #mini{position:absolute;bottom:var(--pad);left:var(--pad);width:clamp(145px,13vw,202px);aspect-ratio:1;border-radius:50%;padding:5px;overflow:hidden}
 #radar{border-radius:50%;width:100%;display:block}#mini i{position:absolute;top:7%;font-style:normal;font-size:11px;font-weight:bold;padding:1px 4px;color:#152f4d;background:#fff;border-radius:3px}
 .speed{position:absolute;right:var(--pad);bottom:var(--pad);width:clamp(124px,10vw,156px);aspect-ratio:1;border-radius:50%;font-variant-numeric:tabular-nums}
@@ -132,8 +133,98 @@ dialog button{touch-action:manipulation}
 @media(max-height:500px){.stickMode #mini{bottom:calc(162px + env(safe-area-inset-bottom));width:67px;height:67px}#stick{--joy:124px}}
 @media(max-height:340px){.stickMode #mini,.stickMode .speed{display:none}}
 
-#escapeNow{position:absolute;pointer-events:auto;top:calc(114px + env(safe-area-inset-top));right:var(--pad);border-radius:22px;background:var(--sun);color:var(--ink);font-size:14px;font-weight:650;padding:11px 15px}
-#escapeNow[hidden]{display:none}
 #settings .links{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 #settings .links button{padding:8px 3px;font-size:13px}
 @media (max-width:430px){#settings .links button{font-size:12px}}
+
+/* Keep the thumb controls inset from the bezel and home indicator. */
+@media(pointer:coarse),(max-width:880px){
+ header{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));align-items:center}
+ .tools{gap:5px}
+ .tools button,#settingsBtn,#map,#walk{width:44px;height:44px}
+ #walk{width:60px;font-size:15px}
+ .tools svg{width:23px;height:23px}
+ .brand{min-width:0;max-width:calc(100% - 262px)}
+ .brand>div{min-width:0}
+ .brand h1{white-space:nowrap}
+ #place{max-width:100%}
+ #panoramaBtn{left:max(var(--pad),env(safe-area-inset-left));min-height:44px}
+ #recover{right:max(var(--pad),env(safe-area-inset-right));top:calc(60px + max(env(safe-area-inset-top),var(--pad)));min-height:44px}
+ .screen{
+  --base:calc(clamp(26px,6dvh,60px) + env(safe-area-inset-bottom));
+  --key:clamp(50px,15vw,68px);
+  --edge:clamp(12px,5vw,90px);
+  --left:max(var(--edge),calc(env(safe-area-inset-left) + 8px));
+  --right:max(var(--edge),calc(env(safe-area-inset-right) + 8px));
+  --joy-size:clamp(148px,min(44vw,40dvh),196px);
+  --pedal:clamp(80px,22vw,94px);
+  --thumb:clamp(30px,11vw,134px)
+ }
+ .screen .touch,.screen #mini,.screen .speed{margin-bottom:0}
+ .screen .touch{bottom:var(--base);gap:clamp(5px,1.5vw,10px)}
+ .screen .steer{left:var(--left)}
+ .screen .engine{right:var(--right)}
+ .screen .touch button{width:var(--key);height:var(--key);font:650 14px/1.1 system-ui}
+ .screen .touch .go{width:calc(var(--key) + 8px);height:calc(var(--key) + 8px)}
+ .screen .steer svg{width:31px;height:31px}
+ .screen .speed,.screen #mini{bottom:calc(var(--base) + var(--key) + 24px)}
+ .screen #mini{left:var(--left)}
+ .screen .speed{right:var(--right)}
+ .stickMode #stick{
+  --joy:var(--joy-size);
+  left:max(clamp(22px,7vw,112px),calc(env(safe-area-inset-left) + 12px));
+  bottom:var(--base)
+ }
+ .stickMode #stick i{inset:30%}
+ .stickMode .touch.engine{right:max(var(--thumb),calc(env(safe-area-inset-right) + 12px));bottom:calc(var(--base) + 5px)}
+ .stickMode .touch [data-control=brake]{width:var(--pedal);height:var(--pedal);font-size:17px}
+ .stickMode #walk{
+  position:fixed;right:max(var(--thumb),calc(env(safe-area-inset-right) + 12px));
+  bottom:calc(var(--base) + var(--pedal) + 19px);width:var(--pedal);height:48px;
+  font-size:16px;z-index:1
+ }
+ .stickMode #mini,.stickMode .speed{bottom:calc(var(--base) + var(--joy-size) + 18px)}
+ .stickMode #mini{left:max(6vw,env(safe-area-inset-left))}
+ .stickMode .speed{right:max(6vw,env(safe-area-inset-right))}
+ .stickMode .brand,.onFoot .brand{max-width:calc(100% - 210px)}
+}
+@media(max-width:399px){
+ .brand{padding:5px 7px;min-height:44px}
+ .tools{gap:3px}
+ .brand h1{font-size:13px;letter-spacing:0}
+ .screen .touch{gap:5px}
+}
+@media(max-width:369px){
+ #turn{display:none}
+ .brand{max-width:calc(100% - 211px)}
+}
+@media(max-width:340px){
+ .screen{--edge:8px;--thumb:25px}
+ .screen .touch{gap:4px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .screen{--base:calc(clamp(18px,7dvh,35px) + env(safe-area-inset-bottom));--key:clamp(53px,16dvh,68px);--edge:8vw;--joy-size:clamp(132px,40dvh,174px);--pedal:clamp(75px,22dvh,92px);--thumb:12vw}
+ .screen .touch{gap:7px}
+ .screen #mini,.screen .speed{width:74px;height:74px}
+ .screen #speed{font-size:24px}
+ .stickMode .speed,.stickMode #mini{bottom:calc(var(--base) + var(--joy-size) + 10px)}
+ .stickMode #mini{left:max(var(--pad),env(safe-area-inset-left))}
+ .stickMode .speed{right:max(var(--pad),env(safe-area-inset-right))}
+ .stickMode #walk{height:45px}
+ .stairsGuide{top:calc(76px + env(safe-area-inset-top));font-size:12px}
+}
+@media(max-height:415px) and (orientation:landscape){
+ .stickMode #mini,.stickMode .speed{bottom:var(--base)}
+ .stickMode #mini{left:max(12px,env(safe-area-inset-left))}
+ .stickMode .speed{right:max(12px,env(safe-area-inset-right))}
+ .stickMode #stick{left:calc(max(12px,env(safe-area-inset-left)) + clamp(90px,11vw,118px))}
+ .stickMode .touch.engine,.stickMode #walk{right:calc(max(12px,env(safe-area-inset-right)) + clamp(90px,11vw,118px))}
+}
+@media(max-width:720px) and (orientation:landscape) and (max-height:415px){
+ .stickMode #mini,.stickMode .speed{width:61px;height:61px;display:block}
+ .stickMode #speed{font-size:19px}
+ .stickMode #mini{left:10px}
+ .stickMode .speed{right:10px}
+ .stickMode #stick{left:max(78px,env(safe-area-inset-left))}
+ .stickMode .touch.engine,.stickMode #walk{right:max(78px,env(safe-area-inset-right))}
+}

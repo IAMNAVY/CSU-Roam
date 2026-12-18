@@ -31,6 +31,12 @@ export class Surface {
   return k===255?Infinity:k*.03
  }
 }
+// Project a blocked step onto a clear tangent. Exact cardinal directions matter
+// because the street raster and the edges of the stair strips are axis-aligned.
+const tangents=Array.from({length:16},(_,i)=>{
+ const a=i*Math.PI/16
+ return [i===8?0:Math.cos(a),Math.sin(a)]
+})
 export class Rider{
  constructor(map,ground){
   this.map=map;this.ground=ground;this.odometer=0;this.walked=0
@@ -149,6 +155,24 @@ export class Rider{
   const steps=Math.max(1,Math.ceil(dt/.0055))
   for(let step=0;step<steps;step++){this.move(dt/steps,key);if(this.impact){this.speed=0;break}}
  }
+ slide(dx,dy,a,apply){
+  const len=Math.hypot(dx,dy)
+  if(len<1e-7)return false
+  const fast=!this.walking&&Math.abs(this.speed)>3.6
+  const look=this.walking?.115:.245
+  let best=len*(fast?.54:.14),sx=0,sy=0
+  for(const [tx,ty] of tangents){
+   const along=tx*dx+ty*dy,d=Math.abs(along)
+   if(d<=best)continue
+   // Probe beyond this substep so a tiny gap in front never masquerades as
+   // a route along the wall. Only the projected, validated substep is applied.
+   const probe=Math.sign(along)*look
+   if(!this.fits(this.x+tx*probe,this.y+ty*probe,a))continue
+   if(!this.fits(this.x+tx*along,this.y+ty*along,a))continue
+   best=d;sx=tx*along;sy=ty*along
+  }
+  return (sx!==0||sy!==0)&&apply(this.x+sx,this.y+sy,a)
+ }
  move(dt,k){
   const approach=(u,v,d)=>u+Math.max(-d,Math.min(d,v-u)),foot=this.walking
   const ax=Number(k.analogX)||0,ay=Number(k.analogY)||0
@@ -170,17 +194,18 @@ export class Rider{
    if(!Number.isFinite(h)||Math.abs(h-old)>(foot?.58:.84)||!this.fits(x,y,a))return false
    const delta=Math.hypot(x-this.x,y-this.y)
    if(foot)this.walked+=delta
-   else{this.odometer+=delta;this.travel+=delta*Math.sign(this.speed)}
+   else{this.odometer+=delta;this.safeDistance+=delta;this.travel+=delta*Math.sign(this.speed)}
    if(!foot&&Math.abs(h-old)>.135&&Math.abs(this.speed)>3.35){
     this.speed*=.943;this.bounce=Math.min(.104,Math.abs(this.speed)*.0072)
    }
    this.x=x;this.y=y;this.a=a
    return true
   }
-  if(test(this.x+Math.sin(heading)*dist,this.y+Math.cos(heading)*dist,dir)){
+  const dx=Math.sin(heading)*dist,dy=Math.cos(heading)*dist
+  if(test(this.x+dx,this.y+dy,dir)||this.slide(dx,dy,dir,test)||
+     (da!==0&&this.slide(dx,dy,this.a,test))){
    if(Math.abs(dist)>.0006)this.blocked=false
    if(!foot){
-    this.safeDistance+=Math.abs(dist)
     if(this.safeDistance>2.9&&this.fits(this.x,this.y,dir+Math.PI/2)){
      this.safeDistance=0;this.lastSafe=[this.x,this.y,dir]
     }
