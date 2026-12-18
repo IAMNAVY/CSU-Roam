@@ -83,9 +83,9 @@ def details17():
  for x in [93.36,128.64]:
   for sg in (-1,1):
    xx=x+sg*1.989
-   for z in [5.475,5.885,9.71]:deck(xx,-128.74,z,.354,47.72,.069,rubber)
-   for j in range(17):
-    y=-152.6+j*2.9825
+   for z in [5.475,5.885,9.71]:deck(xx,-130.2,z,.354,44.8,.069,rubber)
+   for j in range(16):
+    y=-152.6+j*2.971
     deck(xx+sg*.125,y,5.702,.06,.464,.68,rubber)
     for k in (-1,1):
      for n in range(3):

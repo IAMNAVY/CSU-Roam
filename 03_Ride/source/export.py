@@ -23,6 +23,9 @@ def acc(arr,kind,ty,target,unit=False,bbox=False):
  if unit:d['normalized']=True
  n=len(g['accessors']);g['accessors'].append(d);return n
 def ground_code(n):
+ if '水磨石' in n:return 13
+ if any(k in n for k in ('不锈钢','黄铜','铝型材','防滑嵌条')):return 14
+ if '面砖 · 银灰' in n:return 15
  if '沥青' in n or '便道' in n:return 1
  if any(k in n for k in ['灰石条','浅灰花岗','路缘石','广场石','深灰花岗','铺地砖']):return 2
  if '草坪' in n or '种植屋面' in n:return 3

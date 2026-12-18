@@ -131,6 +131,31 @@ for j in range(7):
  from math import sin,cos,radians
  v=38.9-j*.62;c=cos(radians(21.5));s=sin(radians(21.5))
  poly([(505+c*u-s*k,-310+s*u+c*k) for u,k in [(-9.67,v-.31),(9.67,v-.31),(9.67,v+.31),(-9.67,v+.31)]],round((.12+.16*(j+1))/.03))
+# Follow the actual entrance treads including the half landing in each D fan.
+# Keep the edges, rail posts and door jambs solid.
+for start,end,depth,width,rise,count in [(6.82,4.82,.4,11.64,.83,5),(-283.29,-276.89,.64,16.77,1.74,10)]:
+ for i in range(count):
+  y=start+(end-start)*(i+.5)/count
+  rect(111-width/2+.12,y-depth/2,111+width/2-.12,y+depth/2,.156+(rise-.156)*(i+1)/count)
+rect(105.59,2.21,116.41,4.825,.83)
+rect(109.5,-2.12,112.5,2.39,.83)
+rect(102.95,-276.895,119.05,-274.64,1.74)
+rect(109.56,-274.7,112.44,-272.22,1.74)
+rect(103,-272.28,119,-266.24,1.74)
+for sg,cx,cy,r,n in [(1,150.96,-194.42,77.66,5),(-1,65.18,-225.96,56.73,4)]:
+ a=math.pi*.5/n
+ tread=.16*r/23.5
+ def fan(u,v):
+  return (cx+sg*(math.cos(a)*u+math.sin(a)*v),cy-math.sin(a)*u+math.cos(a)*v)
+ def band(i,j,h):
+  for side in (-1,1):
+   poly([fan(.968*r+t*tread,v*side) for t,v in [(i,.14),(j,.14),(j,r*.079-.32),(i,r*.079-.32)]],round(h/.03))
+ band(-.058*r/tread,-.5,3.754)
+ for i in range(22):
+  t=i+(1.5 if i>=11 else 0)
+  band(t-.5,t+.5,.08+.167*(22-i))
+ band(10.5,12,1.917)
+ poly([fan(.968*r+t*tread,v) for t,v in [(-.5,-.07),(23,-.07),(23,.07),(-.5,.07)]],255)
 for coords in park:draw.polygon(coords,255)
 for x,y,r in trees:draw.ellipse([xy(x-r,y+r),xy(x+r,y-r)],255)
 for x,y in [(273,-372),(294,-365),(338,-354),(356,-348)]:draw.ellipse([xy(x-.23,y+.23),xy(x+.23,y-.23)],255)

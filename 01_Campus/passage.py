@@ -278,11 +278,11 @@ for k in (-1,1):
    ob=obj('花圃 · 灌木',variants[(j+2+k)%8+3])
    ob.location=x+j*.901,-129.24+k*1.647,.19;ob.scale=(.187,.173,.12)
 for x in (93.36,128.64):
- for j in range(36):
+ for j in range(34):
   y=-151.79+j*1.299
   deck(x,y,5.573,4.4,.093,.134,frameBlack9)
   if j%2==0:deck(x,y,9.989,4.331,.127,.21,pewter)
  for sg in (-1,1):
-  deck(x+sg*2.012,-128.77,5.532,.188,47.69,.396,frameBlack9)
-  for j in range(16):deck(x+sg*2.031,-151.085+j*2.98,7.27,.052,2.912,2.38,skyglass)
+  deck(x+sg*2.012,-130.2,5.532,.188,44.8,.396,frameBlack9)
+  for j in range(15):deck(x+sg*2.031,-151.085+j*2.98,7.27,.052,2.912,2.38,skyglass)
 finish('教学组团 · 沥青、黄虚线、隔车球、绿岛和双廊底梁')

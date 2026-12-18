@@ -8,9 +8,20 @@
 
 ## 下载 Blender 全校模型
 
-[下载 CSU-Roam.blend（187 MB）](https://github.com/IAMNAVY/CSU-Roam/releases/download/campus-v1.0.0/CSU-Roam.blend) · [版本说明和 SHA-256 校验文件](https://github.com/IAMNAVY/CSU-Roam/releases/tag/campus-v1.0.0)
+[下载 CSU-Roam.blend](https://github.com/IAMNAVY/CSU-Roam/releases/download/campus-v1.1.0/CSU-Roam.blend) · [版本说明和 SHA-256 校验文件](https://github.com/IAMNAVY/CSU-Roam/releases/tag/campus-v1.1.0)
 
-用 Blender 5.3.1 直接打开，40 张贴图已打包在文件中。场景含 92 台相机，可以切换机位查看建筑、修改模型或渲染。骑行和步行交互在网页版中运行。
+用 Blender 5.3.1 直接打开，40 张贴图已打包在文件中。场景含 97 台相机，可以切换机位查看建筑、修改模型或渲染。骑行和步行交互在网页版中运行。
+
+## 试走教学楼
+
+| 起点 | 路线 |
+| --- | --- |
+| [A 座北门](https://ride.zonenan.pro/?start=36) | 进门后靠右上楼，在采光窗前折返，沿两侧走廊看向内院。 |
+| [B 座西端五楼](https://ride.zonenan.pro/?start=33) | 面向长窗下楼，经过四个标准层和下方较矮的架空层。 |
+| [C 座圆厅](https://ride.zonenan.pro/?start=30) | 从北门上二楼，向南从圆厅后廊转到东西两侧的连廊。 |
+| [D 座南门](https://ride.zonenan.pro/?start=37) | 从中央梯上半层，向两侧折返。二楼从侧廊接入 [西连廊](https://ride.zonenan.pro/?start=38) 或 [东连廊](https://ride.zonenan.pro/?start=39)。 |
+
+A、D 座门厅梯段和 C 座圆厅内部仍为推定布局。欢迎在 [Issues](https://github.com/IAMNAVY/CSU-Roam/issues) 注明楼栋、楼层、朝向和应当转弯的位置。
 
 ## 在本机运行
 

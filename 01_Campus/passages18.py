@@ -10,6 +10,8 @@ def access18():
  stair=tex(mat('米色细骨料水磨石','cfc1a7',.32),'terrazzo_tiles',1.78,.49,.003)
  darkstone=tex(mat('梯侧磨面花岗石','777574'),'granite_tile_03',2.09,.41,.003)
  warm=mat('门厅灯带','fff1cf',.34,0,'fff4e4',3.43)
+ trim=mat('深灰磨光踢脚','393a3a',.31)
+ brassStrip=mat('防滑槽 · 黄铜','b59766',.29,.66)
  def trace(x0,x1,y0,y1,z):
   nonlocal_routes.append([round(t,4) for t in (min(x0,x1),max(x0,x1),min(y0,y1),max(y0,y1),z)])
  def slab(x0,x1,y0,y1,z,m=stair,th=.23):
@@ -28,7 +30,11 @@ def access18():
    for side in [-1,1]:
     deck(x+side*(w/2-.091),y,z-.016,.181,abs(d),.019,darkstone)
    deck(x,y-d*.36,z,w-.366,.042,.004,nosing)
-   for dv in (-.014,.014):deck(x,y-d*.36+dv,z+.004,w-.364,.003,.002,pewter)
+   for dv in (-.014,0,.014):deck(x,y-d*.36+dv,z+.004,w-.364,.004,.002,brassStrip)
+   # Separate riser, shadow line and the dark stepped wall skirting.
+   deck(x,y-d*.494,z-.034,w-.363,.007,.021,darkstone)
+   deck(x-inner*(w/2-.011),y,z-.009,.023,abs(d)+.001,.126,trim)
+   deck(x-inner*(w/2-.012),y+d*.471,z+.084,.025,.021,h+.035,trim)
    trace(x-w*.5+.13,x+w*.5-.13,y-d*.505,y+d*.505,z)
   a=x+inner*(w*.5-.073);b=x-inner*(w*.5-.073)
   for xx in [a,b]:
@@ -38,17 +44,23 @@ def access18():
     if xx==a:
      tube(xx,y,z-.08,z+1.01,.027,nickel)
      tube(xx,y,z,z+.067,.063,pewter)
-    else:pipe((xx,y,z+.948),(xx-inner*.143,y,z+.948),.016,nickel,6)
+    else:
+     pipe((xx,y,z+.948),(xx-inner*.143,y,z+.948),.016,nickel,6)
+     pipe((xx-inner*.07,y,z+.948),(xx-inner*.086,y,z+.948),.057,nickel,12)
   for j in range(4):
    def pt(i,dz):return (a,y0+i*d*n/4,z0+i*h*n/4+dz)
    mesh([pt(j,.221),pt(j+1,.221),pt(j+1,.907),pt(j,.907)],[(0,1,2,3)],clean)
    pipe(pt(j,.209),pt(j+1,.209),.021,nickel,6)
+   for frac in (.075,.925):
+    for dz in (.29,.84):
+     xx,yy,zz=pt(j+frac,dz)
+     pipe((xx-.025,yy,zz),(xx+.025,yy,zz),.03,nickel,8)
   mesh([(x+i*w/2,y,z+k) for y,z in [(y0,z0),(y1,z1)] for i,k in [(-1,-.36),(1,-.36),(1,-.081),(-1,-.081)]],faces6,cream)
- def door(x,y,z,w):
+ def door(x,y,z,w,openAngle=1.493):
   for sg in (-1,1):
    deck(x+sg*(w/2+.057),y,z,.109,.287,2.748,steel)
    # Each open leaf rests against the jamb, clear of the walking axis.
-   a=sg*1.493
+   a=sg*openAngle
    px=x+sg*w/2;u=-sg*w*.25
    span(px,y,a,u,0,z+.025,w*.5,.071,2.619,steel)
    span(px,y,a,u,.041,z+.273,w*.5-.144,.018,2.186,rubber)
@@ -71,22 +83,23 @@ def access18():
     z=.18 if not j else 2.416+(j-1)*4.04
     deck(x-sg*.14,(start+n)/2,z,.04,n-start,.132,under)
   # Window at the half landing with operable narrow side lights.
-  for i in range(6):
-   x=c-2.662+i*1.065
+  for i,offset in enumerate([-2.663,-2.033,-.678,.678,2.033,2.663]):
+   x=c+offset
    deck(x,front,.08,.073,.175,22.55,frameBlack9)
    for j in range(11):
     z=.21+2.02*j
     if i<5:
-     deck(x+.533,front,z,1.045,.034,2.004,clean)
-     deck(x+.533,front,z,1.064,.16,.071,frameBlack9)
+     pitch=.63 if i in (0,4) else 1.355
+     deck(x+pitch/2,front,z,pitch-.043,.034,2.004,clean)
+     deck(x+pitch/2,front,z,pitch,.16,.071,frameBlack9)
      if i in (0,4):
-      deck(x+.533,front,z+1.112,1.053,.16,.06,frameBlack9)
-      deck(x+.53,front+.085,z+1.26,.201,.067,.033,nickel)
+      deck(x+.315,front,z+1.112,.627,.16,.06,frameBlack9)
+      deck(x+.315,front+.085,z+1.26,.201,.067,.033,nickel)
   for j in range(6):
    z=[.215,2.416,6.456,10.496,14.536,18.576][j]
    landing(c-2.69,c+2.69,start,n,z)
    trace(c-2.5,c+2.5,start-.006,n-.25,z)
-   if j:door(c,n,z,3.95)
+   if j:door(c,n,z,3.95,1.46 if j%2 else 1.42)
    else:
     for side in (-1,1):deck(c+1.98*side,n-.007,.171,.113,.31,2.039,steel)
    trace(c-1.49,c+1.49,n-.32,n+.53,z)
@@ -95,6 +108,14 @@ def access18():
    tube(c+2.459,n-.412,z,z+(2.204 if not j else 4.04),.062,scarlet)
    for k in [.23,1.72]:tube(c+2.46,n-.413,z+k,z+k+.062,.087,rubber)
    deck(c+2.31,n-.17,z+.39,.372,.099,.196,way)
+   # Inside and outside floor plates face opposite ways.
+   deck(c-2.394,n-.146,z+1.53,.446,.049,.42,sign)
+   text3(str(j)+'F' if j else 'G',c-2.394,n-.185,z+1.74,.267,rim)
+   deck(c+2.226,n-.149,z+.49,.37,.047,.147,way)
+   for dx in (-.09,.09):deck(c+2.226+dx,n-.176,z+.541,.082,.007,.027,rim)
+   deck(c+2.223,n-.173,z+.608,.019,.021,1.19,pewter)
+   for side in (-1,1):
+    deck(c+2.684*side,(start+n)/2,z,.031,n-start,.137,trim)
    deck(c-2.394,n+.143,z+1.69,.52,.05,.34,sign)
    text3(str(j)+'F' if j else 'G',c-2.388,n+.188,z+1.854,.223,rim,pi)
    if j==5:continue
@@ -103,8 +124,25 @@ def access18():
    landing(c-2.69,c+2.69,front,turn,zm)
    trace(c-2.494,c+2.494,front+.291,turn+.006,zm)
    guard((c-2.56,front+.191),(c+2.56,front+.191),zm)
-   steps(c+1.334,start,turn,z,zm,12,2.565,-1)
-   steps(c-1.334,turn,start,zm,zn,12,2.565,1)
+   # The street-to-first-floor pair has only about half the regular rise.
+   # Its shorter run leaves space at the exit instead of stretching the treads.
+   foot=start if j else turn+2.18
+   if not j:
+    landing(c-2.69,c+2.69,foot,start,z)
+    trace(c-2.49,c+2.49,foot-.004,start+.008,z)
+    # Upper landing extends only over the ascending half, keeping head clearance.
+    slab(c-2.69,c-.052,foot,start,zn)
+    trace(c-2.49,c-.18,foot-.004,start+.008,zn)
+    guard((c-.067,foot),(c-.067,start),zn)
+   steps(c+1.334,foot,turn,z,zm,12 if j else 7,2.565,-1)
+   steps(c-1.334,turn,foot,zm,zn,12 if j else 7,2.565,1)
+   for side in (-1,1):
+    deck(c+side*2.68,(turn+front)/2,zm,.038,turn-front,.137,trim)
+   # Returned handrail around the well, with radiused corners.
+   path([(c+.125,turn+.069,zm+1.002),(c+.119,turn-.046,zm+1.002),
+         (c+.075,turn-.112,zm+1.002),(c,turn-.132,zm+1.002),
+         (c-.075,turn-.112,zm+1.002),(c-.119,turn-.046,zm+1.002),
+         (c-.125,turn+.069,zm+1.002)],.035,nickel)
    deck(c,front+1.07,zm+3.72,1.453,.219,.071,cold)
    bounceB('楼梯间 · 窗口漫射',c,front+1.31,zm+3.48,485,3.55,1.89,'edf4ff')
    bounceB('楼梯间 · 梯段漫射',c,(turn+start)/2,zm+2.96,181,2.74,1.92,'fff6ec')
@@ -280,6 +318,8 @@ def access18():
  trace(372.31,374.97,-100.017,-97.29,1.61)
  trace(374.81,381.97,-103.63,-93.85,1.61)
  finish('图书馆 · 前厅、嵌槽吊顶、门把手与门禁翼机')
+ run('entries')
+ teaching_entries(trace,landing,slab,steps,clean,sign,warm,trim)
  target=Path(os.getenv('CSU_STAGE',str(home.parent/'docs/scene')))
  target.mkdir(exist_ok=True,parents=True)
  (target/'steps.json').write_text(json.dumps(nonlocal_routes,separators=(',',':')),encoding='utf8')

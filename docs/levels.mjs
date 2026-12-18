@@ -5,6 +5,9 @@ const range=(v,lo,hi)=>v>=lo&&v<=hi
 export function floorAt(base,x,y,z){
  const extra=base.layer?.(x,y,z)
  if(Number.isFinite(extra))return extra
+ // A missing strip at an upper gallery is an edge, never a route to the ground.
+ if(z>1.22&&range(x,104.9,117.1)&&range(y,-15.3,1.9))return Infinity
+ if(z>2.19&&range(x,91.9,130.3)&&range(y,-276.2,-168.15))return Infinity
  // Elevation alone cannot connect a bridge to the lane underneath.
  if(z>1.05&&x>=24&&x<=218&&y<=-95.32&&y>=-168.2&&
     (y<=-147.83||y>=-108.11||Math.abs(x-93.36)<2.6||Math.abs(x-128.64)<2.6)
@@ -51,8 +54,11 @@ export function floorAt(base,x,y,z){
  return base.at(x,y)
 }
 export function levelName(x,y,h){
+ if(x>105&&x<117&&y>=-15&&y<6&&h>.43)return 'A 座 · '+Math.max(1,Math.round((h-.83)/4.44)+1)+' 楼'
+ if(h>5.7&&y< -167.9&&y>=-256.3&&x>92&&x<130&&(y>-247.7||x<102||x>120))return 'C–D · '+(x<111?'西':'东')+'连廊'
+ if(x>=102&&x<=120&&y< -247.7&&y>=-283.4&&h>.32)return 'D 座 · '+(h>5.88?'二层回廊':h>1.91?'南厅楼梯':'南入口')
  if(h>5.7&&y< -107&&y> -152.15&&Math.min(Math.abs(x-128.64),Math.abs(x-93.36))<2.43)return 'B–C · '+(x>111?'东':'西')+'连廊'
- if(y< -148.5&&y> -158&&x>19&&x<212&&h>.55)return 'C 座 · '+Math.max(1,Math.round((h-1.97)/4.04)+1)+' 楼'
+ if(y< -148.5&&y> -167.91&&x>19&&x<212&&h>.55)return 'C 座 · '+Math.max(1,Math.round((h-1.97)/4.04)+1)+' 楼'
  if(x>360&&x<383&&y< -86&&y> -111&&h>1.3)return '图书馆 · 西门厅'
  if(y< -76&&y> -107.4&&x>=25&&x<=217&&h>.56)return 'B 座 · '+Math.max(1,Math.round((h-2.39)/4.04)+1)+' 楼'
  if(x< -16&&x> -54&&y< -148&&y> -160&&h>1)return '一食堂 · '+(h>4.82?'二楼':'扶梯')

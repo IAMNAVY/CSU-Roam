@@ -74,4 +74,39 @@ for(const [x,c] of [[214.94,210.1],[28.49,34.8]]){
  assert(r.h<.38)
  })
 }
+check('A north entrance to top and back',()=>{
+ start(111,8,.15)
+ const path=[[111,-3.2]]
+ for(let i=0;i<3;i++)path.push([109.633,-3.2],[109.633,-10.11],[112.367,-10.11],[112.367,-3.2])
+ path.push([115.32,-3.2],[115.32,-13.41])
+ for(const p of path)walk(...p)
+ assert(r.h>14)
+ for(const p of path.reverse())walk(...p)
+ walk(111,8)
+ assert(r.h<.38)
+})
+for(const side of [-1,1])check('D south hall to C via '+side,()=>{
+ const x=side===1?127.82:94.32
+ start(111,-285,.15)
+ const path=[[111,-260.42],[111+side*4.047,-260.42],[111+side*4.047,-268.15],
+  [111+side*7.38,-268.15],[111+side*7.38,-249.73],[x,-249.73],[x,-163.01],[111,-163.01],[111,-155.42]]
+ for(const p of path)walk(...p)
+ assert(Math.abs(r.h-6.01)<.07)
+ for(const p of path.reverse())walk(...p)
+ walk(111,-285)
+ assert(r.h<.4)
+})
+for(const [sg,cx,cy,rad,n] of [[1,150.96,-194.42,77.66,5],[-1,65.18,-225.96,56.73,4]]){
+ const a=Math.PI*.5/n,point=(s,v)=>[cx+sg*(Math.cos(a)*rad*s+Math.sin(a)*v),cy-Math.sin(a)*rad*s+Math.cos(a)*v]
+ for(const v of [-2,2])check('D fan '+sg+' side '+v,()=>{
+  start(...point(1.14,v),.15)
+  walk(...point(.931,v));assert(r.h>3.66)
+  walk(...point(1.14,v));assert(r.h<.51)
+ })
+}
+check('a parked bike below the bridge only blocks street level',()=>{
+ start(93.36,-121.39,6.043);r.parked={x:r.x,y:r.y,h:.24,a:0}
+ assert(r.fits(r.x,r.y,0))
+ r.h=.24;assert(!r.fits(r.x,r.y,0))
+})
 if(err)process.exitCode=1

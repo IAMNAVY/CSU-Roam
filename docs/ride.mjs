@@ -58,7 +58,7 @@ export class Rider{
   }
   if(foot&&this.parked){
    const p=this.parked,u=x-p.x,v=y-p.y
-   if(Math.abs(u*Math.sin(p.a)+v*Math.cos(p.a))<.93&&Math.abs(u*Math.cos(p.a)-v*Math.sin(p.a))<.45)return false
+   if(Math.abs(center-p.h)<1.31&&Math.abs(u*Math.sin(p.a)+v*Math.cos(p.a))<.93&&Math.abs(u*Math.cos(p.a)-v*Math.sin(p.a))<.45)return false
   }
   return true
  }

@@ -109,13 +109,15 @@ def longwalk(x,y0,y1,z,lev=1,w=3.86,cover=1):
     else:deck(xx,c,Z+dh,.055,L,.064,rubber)
    for j in range(ceil(L/2.8)):
     yy=y0+L*j/ceil(L/2.8)
-    deck(xx,yy,Z,.13,.15,3.98 if cover or i!=lev-1 else 1.24,rubber)
+    if not (y0<-250 and (x-111)*k<0 and -251.6<yy< -247.86):deck(xx,yy,Z,.13,.15,3.98 if cover or i!=lev-1 else 1.24,rubber)
    n0=max(2,round(L/2.98))
    if z>5 and lev==1:
     for j in range(n0):
      p=V((xx,y0+L*j/n0,Z+.07 if j%2==0 else Z+3.91))
      q=V((xx,y0+L*(j+1)/n0,Z+3.91 if j%2==0 else Z+.07))
-     pipe(p,q,.114,rubber,8)
+     # Keep the door bay of the D cross-bridge clear of diagonal braces.
+     if not (y0<-250 and (x-111)*k<0 and p.y< -247.81 and q.y> -251.66):
+      pipe(p,q,.114,rubber,8)
     deck(xx,c,Z+3.67,.15,L,.31,rubber)
     deck(xx,c,Z-.22,.24,L,.23,rubber)
     deck(x,c,Z+.031,w-.29,L,.012,stone)
@@ -146,7 +148,10 @@ for j in range(4):
  rail((135,-.23),(173,-.23),z)
 for j in range(9):deck(135.14+j*4.71,-.264,.073,.429,.563,18.43,tile)
 deck(154,-1.68,18.397,38.05,2.88,.328,stone)
-classroom(88,134,-15,-.5,4,18.88)
+# Leave a real lobby and a daylight slot between the classroom wings.
+classroom(88,105,-15,-.5,4,18.88)
+classroom(117,134,-15,-.5,4,18.88)
+deck(111,-7.72,18.67,12.18,14.96,.31,stone)
 classroom(117,131,-30.5,-12,4,19.19)
 classroom(88,105,-29.8,-12,4,19.19)
 classroom(34,49,-45,-13,4,18.5)
@@ -160,7 +165,7 @@ classroom(191,207,-41,-19,4,18.51)
 for x in (54,182,103,118):longwalk(x,-65,-41 if x in (54,182) else -19,5.98,3,3.6)
 for i in range(13):
  x=79.8+5.2*i
- fillet(x,1.3,.1,.68,3.8,19.41,cream)
+ fillet(x,1.3,4.46 if i==6 else .1,.68,3.8,15.05 if i==6 else 19.41,cream)
  deck(x,3.19,9.46,.31,.22,9.17,rim)
  if i<12:
   for z in [4.88,9.27,14.42,18.34]:deck(x+2.6,2.6,z,5.21,1.36,.41,stone)
@@ -171,11 +176,9 @@ for i in range(13):
    deck(x+2.6,2.22,8.36,5.21,1.21,1.13,stone)
   for k in range(4):deck(x+.57+1.28*k,1.22,13.81,.117,3.96,.42,cream)
 deck(111,1.25,19.41,63.5,4.84,.61,cream)
-curtain(111,1.73,.41,10.24,4.01,pi,dark,1.1)
-for j in [-1,0,1]:deck(111+3.31*j,1.95,.51,.34,.62,3.96,zinc)
 deck(111,3.76,4.49,10.74,6.32,.26,milk)
 for i in range(9):deck(105.8+i*1.3,3.76,4.37,.103,6.44,.16,silver)
-flight(111,8.42,pi,11.8,6,.59)
+
 deck(111,2.74,3.56,1.28,.16,.75,teal)
 text3('A座',111,2.912,3.96,.46,letter,pi,1)
 for i in (-1,1):
@@ -229,19 +232,19 @@ for x in (103.69,118.31):rail((x,-107.91),(x,-103.27),1.19)
 for k in range(10):deck(111,-90.87,18.21+k*.21,15.8,.09,.057,zinc)
 flight(111,-111.94,0,14.44,7,.53)
 deck(111,-98,.16,14.51,21,1.04,plaza)
-for xx in [93.36,128.64]:longwalk(xx,-152.6,-104.88,6,1,4.23)
+for xx in [93.36,128.64]:longwalk(xx,-152.6,-107.8,6,1,4.23)
 finish('B座 · 错进立面、下穿门厅与两侧玻璃塔')
 group('C · 狭长翼楼与圆筒中厅')
 wing9(19,93,-167.8,-154.18,5,22.06,'C')
 wing9(129,212,-167.8,-154.18,5,22.06,'C')
 for xx in (16.9,214.46):shaft(xx,-159.42,4.54,10.81,22.92,-1)
-for xx in (68.3,152.87,95.99,126.04):shaft(xx,-167.8,4.27,5.31,23.42,-1)
+for xx in (68.3,152.87):shaft(xx,-167.8,4.27,5.31,23.42,-1)
 for x0,x1 in [(19,93),(129,212)]:screen(x0,x1,-150.86,1)
 for z in [1.92,5.96,10,14.04,18.08]:
  deck(111,-161.12,z-.34,37.32,13.88,.36,stone)
  for x in [-1,1]:
   # Open transfer from the north gallery into the stair lobby.
-  rail((111+6*x,-167.88),(111+16.67*x,-167.88),z)
+  rail((111+6*x,-167.88),(111+(14.92 if z==5.96 else 17.89)*x,-167.88),z)
  # Southern stair landings have a shallow convex front, visible from D.
  for j in range(16):
   def curved(i):return (111+10.71*cos(pi*i/16),-166.48-4.56*sin(pi*i/16))
@@ -263,6 +266,13 @@ for k in (-1,1):
 for i in range(28):
  a=pi*i/28;b=pi*(i+1)/28
  p=(111+7.34*cos(a),-156.14+7.34*sin(a));q=(111+7.34*cos(b),-156.14+7.34*sin(b))
+ if i in (0,1,26,27):
+  # The two side doors into the drum align with the landing at every storey.
+  for floor in range(5):
+   z=1.97+floor*4.04
+   wall(p,q,z+2.92,.27,.76 if floor==4 else 1.12,pewter)
+   wall(p,q,z+.005,.29,.014,stone)
+  continue
  cut=11<=i<=16
  wall(p,q,3.318 if cut else .29,.27,18.502 if cut else 21.53,pewter if i<10 or i>=18 else skyglass)
  for z in range(4 if cut else 2,22,2):wall(p,q,z,.289,.036,rubber)
@@ -292,7 +302,13 @@ for xx in (94.32,127.82):
    for ix in (-1,1):deck(xx+ix*1.84,yy+iy*3.25,0,.25,.25,10.08,pewter)
   curtain(u+shift*1.96,yy,.43,5.66,11.46,pi/2*shift,teal,.92)
  for y in [-199.8,-237.61,-249.73]:
-  gallery((min(xx-shift*1.69,111),y),(max(xx-shift*1.69,111),y),1,3.9)
+  a,b=sorted((xx-shift*1.69,111))
+  if y!=-249.73:gallery((a,y),(b,y),1,3.9)
+  else:
+   wall((a,y),(b,y),5.44,3.9,.55,tile)
+   rail((a,y+1.87),(b,y+1.87),5.98)
+   for l,r in ((a,102.24),(104.89,b)) if shift<0 else ((a,117.11),(119.76,b)):
+    rail((l,y-1.87),(r,y-1.87),5.98)
 for k in (-1,1):
  for j in range(6):
   x=111+k*(21.6+j*8.53)
@@ -349,9 +365,25 @@ for sg,cx,cy,r,k in [(1,150.96,-194.42,77.66,5),(-1,65.18,-225.96,56.73,4)]:
    for t1 in (a-.084,a+.084):
     wall(xy(t1,r*.891),xy(t1,r*1.135),.14,.39,2.19,sandstoneD)
     wall(xy(t1,r*.891),xy(t1,r*1.135),2.31,.49,.16,zinc)
+   # Radial stairs with a resting platform and recessed nosing.
+   step=r*.16/23.5
+   az=-a if sg>0 else a
+   def radial(u,v,h):return (*coords2(*xy(a,r*.968),az,sg*u,v),h)
+   half=r*.079
    for idx in range(22):
-    loc=xy(a,r*.968+idx*r*.16/22)
-    deck(*loc,.08,r*.161/22+.013,r*.159,.167*(22-idx),stone,-a if sg>0 else a)
+    d=step*(idx+(1.5 if idx>=11 else 0))
+    h=.08+.167*(22-idx)
+    loc=radial(d,0,.08)
+    deck(*loc,step+.003,half*2,h-.08,stone,az)
+    deck(*radial(d+.5*step-.042,0,h),.046,half*2-.21,.006,under,az)
+   deck(*radial(11.25*step,0,.08),step*1.502,half*2,.167*11,stone,az)
+   for v in (-half+.17,0,half-.17):
+    for i0,i1,h0,h1 in [(-.5,10.5,3.754,1.917),(10.5,12,1.917,1.917),(12,23,.0+1.917,.08)]:
+     for dz in (.54,1.02):
+      pipe(radial(i0*step,v,h0+dz),radial(i1*step,v,h1+dz),.034,nickel,10)
+     for j in range(4):
+      t=j/4;xx=(i0+(i1-i0)*t)*step;h=h0+(h1-h0)*t
+      pipe(radial(xx,v,h-.06),radial(xx,v,h+1.02),.028,nickel,8)
    for u in (-1,1):
     xx,yy=xy(a+u*.136,r*.996)
     ob=obj('扇形入口树',variants[6]);ob.location=xx,yy,3.97;ob.scale=1.07,1.09,1
@@ -359,7 +391,7 @@ for sg,cx,cy,r,k in [(1,150.96,-194.42,77.66,5),(-1,65.18,-225.96,56.73,4)]:
     lo=a-.085+l*.17/6;hi=lo+.17/6
     wall(xy(lo,r*.893),xy(hi,r*.893),3.742,.16,3.78,teal if l in (2,3) else blue)
     wall(xy(lo,r*.893),xy(hi,r*.893),7.17,.41,.69,stone)
-   sweep(cx,cy,sg,r*.842,r*.972,.116,3.642,stone,a-.083,a+.083,14)
+   sweep(cx,cy,sg,r*.842,r*.968-.5*step,.116,3.638,stone,a-.083,a+.083,14)
    roof(a-.092,a+.092,r*.818,r*.962,8.32,7.87,zinc,20)
    for jj in range(9):
     vv=a+(jj-4)*.018
@@ -389,7 +421,7 @@ for sg,cx,cy,r,k in [(1,150.96,-194.42,77.66,5),(-1,65.18,-225.96,56.73,4)]:
  finish('东扇 · 环带采光井与边坡' if sg>0 else '西扇 · 环带采光井与边坡')
 for j in range(3):
  y=-208.2-j*26.31
- deck(111,y,.05,17.7,26.4,8.71,dark)
+ if j!=2:deck(111,y,.05,17.7,26.4,8.71,dark)
  deck(111,y+4.44,8.99,18.07,17.61,.32,rim)
  deck(111,y-8.78,8.91,17.97,8.82,.245,blue)
  for k in range(17):deck(102.21+1.071*k,y,9.28,.056,26.38,.087,zinc)
@@ -408,8 +440,7 @@ for xx in [94.36,127.86]:
  curtain(xx,-256.41,.17,3.9,9.7,0,blue)
 deck(111,-191,.14,32.76,7.39,4.79,blue)
 deck(111,-191,4.92,32.9,7.55,.37,stone)
-curtain(111,-274.23,.14,17.68,8.73,0,blue)
-flight(111,-283,0,17.11,11,.64)
+
 for q in [-1,1]:deck(111+9.35*q,-263,0,.61,24.3,4.6,stone)
 deck(111,-279.7,.08,18.08,11.27,.1,plaza)
 deck(111,-274.55,5.67,17.93,.42,.69,pewter)

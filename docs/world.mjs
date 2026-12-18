@@ -44,7 +44,7 @@ vec3 outdoors(vec3 d){
 }
 function campusMaterial(renderer,extras){
  const m=new T.MeshStandardMaterial({vertexColors:true,roughness:.81,metalness:0,side:T.DoubleSide,flatShading:true})
- const names=['clean_asphalt','concrete_pavement_02','grass_ground','brick_pavement_04','concrete_wall_004']
+ const names=['clean_asphalt','concrete_pavement_02','grass_ground','brick_pavement_04','concrete_wall_004','terrazzo_tiles_Diffuse']
  const loader=new T.TextureLoader()
  const maps=names.map(name=>{
   const t=loader.load('./scene/'+name+'.jpg',()=>{ window.dispatchEvent(new Event('resize')) });t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=Math.min(12,renderer.capabilities.getMaxAnisotropy());return t
@@ -60,14 +60,14 @@ function campusMaterial(renderer,extras){
    #include <project_vertex>
   `)
   Object.assign(s.uniforms,extras)
-  s.fragmentShader='varying vec3 worldP; varying float vKind; uniform sampler2D asphaltMap,pavementMap,turfMap,brickMap,rockMap;\n'+s.fragmentShader
+  s.fragmentShader='varying vec3 worldP; varying float vKind; uniform sampler2D asphaltMap,pavementMap,turfMap,brickMap,rockMap,terrazzoMap;\n'+s.fragmentShader
   s.fragmentShader=`uniform sampler2D groundAO,barkMap,bcLight,bridgeLight; uniform vec4 bikePose; uniform vec4 gridBox;
 uniform sampler2D clouds; uniform float enabled;
 vec3 outdoors(vec3 d){
  vec2 uv=vec2(.5+atan(d.z,d.x)*.15915494+.276,.5+asin(clamp(d.y,-1.,1.))*.31830989);
  return texture2D(clouds,uv).rgb;
 }\n`+s.fragmentShader
-  ;['asphaltMap','pavementMap','turfMap','brickMap','rockMap'].forEach((k,i)=>s.uniforms[k]={value:maps[i]})
+  ;['asphaltMap','pavementMap','turfMap','brickMap','rockMap','terrazzoMap'].forEach((k,i)=>s.uniforms[k]={value:maps[i]})
   s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>',`
   #include <color_fragment>
   float ki=floor(vKind+.5);
@@ -98,6 +98,26 @@ vec3 outdoors(vec3 d){
    float dust=texture2D(rockMap,tile*vec2(.118,.037)).r;
    float stains=pow(1.-smoothstep(.0,1.34,wp.y),2.)*(.35+.32*dust);
    diffuseColor.rgb*=(.615+mineral*.692)*(.954+.091*plate)*(1.-.31*seams)*(1.-stains);
+  }
+  if(ki==13.){
+   vec3 chip=texture2D(terrazzoMap,tile/1.78).rgb;
+   diffuseColor.rgb*=mix(vec3(1.),clamp(chip*chip*2.36,vec3(.34),vec3(1.41)),.64);
+   float graze=pow(1.-abs(dot(viewD,face)),3.);
+   diffuseColor.rgb+=vec3(.032,.038,.047)*graze;
+  }
+  if(ki==14.){
+   vec3 band=mix(vec3(.28,.265,.241),vec3(.87,.921,.99),smoothstep(-.14,.31,refl.y));
+   diffuseColor.rgb*=band;
+   if(enabled>.5)diffuseColor.rgb+=.15*outdoors(vec3(refl.x,abs(refl.y),refl.z));
+  }
+  if(ki==15.){
+   vec2 uv=tile/vec2(.213,.069);
+   uv.x+=.5*mod(floor(uv.y),2.);
+   vec2 edge=min(fract(uv),1.-fract(uv));
+   vec2 footprint=max(vec2(.001),fwidth(tile/vec2(.213,.069)));
+   vec2 seam=(1.-smoothstep(vec2(0.),vec2(.011,.036)+footprint,edge))*min(vec2(1.),.13/footprint);
+   float batch=fract(sin(dot(floor(uv),vec2(17.71,9.812)))*4716.13);
+   diffuseColor.rgb*=(.94+.12*batch)*(1.-.31*max(seam.x,seam.y))*(.78+.36*texture2D(rockMap,tile*.69).r);
   }
   if(ki==7.){
   float surf=texture2D(rockMap,wp.xz*vec2(.03,.239)).r;
@@ -145,6 +165,8 @@ vec3 outdoors(vec3 d){
   
   `).replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
    if(ki==5.||ki==7.)roughnessFactor=.27;
+   if(ki==13.)roughnessFactor=.36+.17*texture2D(terrazzoMap,tile/1.78).g;
+   if(ki==14.)roughnessFactor=.29;
    if(enabled>.5&&ki==1.)roughnessFactor=.735;
   `).replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
    if(enabled>.5&&(ki==1.||ki==6.||ki==11.)){
